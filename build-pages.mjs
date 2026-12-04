@@ -185,7 +185,7 @@ function hreflangLinks(key) {
   ].join("\n");
 }
 
-function head({ lang, key, title, description, jsonld, noindex = false, extraHead = "" }) {
+function head({ lang, key, title, description, jsonld, noindex = false, extraHead = "", bodyClass = "" }) {
   const m = LANG_META[lang];
   const url = key ? abs(route(key, lang)) : "";
   return `<!doctype html>
@@ -227,7 +227,7 @@ ${FONTS}
 <link rel="stylesheet" href="${asset("/styles.css")}" />
 <link rel="stylesheet" href="${asset("/pages.css")}" />
 </head>
-<body data-theme="light">`;
+<body data-theme="light"${bodyClass ? ` class="${esc(bodyClass)}"` : ""}>`;
 }
 
 // Seletor de idioma (bandeira no topo). key = página atual; os links levam
@@ -2182,45 +2182,41 @@ function transformationPage(lang) {
 
 function notFoundPage(lang) {
   const nf = PAGES[lang].notFound;
-  // Na 404 o ícone da marca aparece "perdido": sai do lugar, olha em volta e pergunta.
-  const lostMark = `<span class="glyph glyph-lost" aria-hidden="true">
-        <svg class="nf-mark" viewBox="0 0 28 28"><path fill="currentColor" d="M0 4h4V0h20v4h4v20h-4v4H4v-4H0z"/><g class="nf-mark-eyes"><rect x="9" y="11" width="3" height="6" fill="var(--bg)"/><rect x="16" y="11" width="3" height="6" fill="var(--bg)"/></g></svg>
-        <span class="nf-q">?</span>
-      </span>`;
-  // Na 404 o seletor de idioma leva para a home de cada idioma.
-  const navHtml = nav(lang, "home", "").replace(/<span class="glyph">[\s\S]*?<\/picture>\s*<\/span>/, lostMark);
-  const byte = (n) => `<div class="nf-byte nf-b${n}" aria-hidden="true"><i></i><i></i></div>`;
-  return (
-    head({ lang, title: nf.title, description: nf.description, noindex: true }) +
-    navHtml +
-    `
-<main id="conteudo">
-  <section class="nf">
-    <div class="wrap">
-      <div class="nf-card" id="nf-card">
-        <canvas class="nf-dither" id="nf-dither" aria-hidden="true"></canvas>
-        ${[1, 2, 3, 5, 4].map(byte).join("\n        ")}
-        <div class="nf-copy">
-          <div class="eyebrow mono"><span class="dot pulse-live"></span>${nf.eyebrow}</div>
-          <h1 class="display"><span class="nf-code">NOT_FOUND</span>${nf.h1}</h1>
-          <p class="lead">${nf.lead}</p>
-          <div class="cta-actions">
-            <a href="${route("home", lang)}" class="btn btn-accent">${nf.home}</a>
-            <a href="${route("services", lang)}" class="btn btn-ghost">${nf.services}</a>
-          </div>
-          <div class="nf-trace" role="note">
-            <span class="nf-dim">$</span> curl -I <b id="nf-path">${nf.samplePath}</b><br>
-            <span>HTTP/2 404</span> <span class="nf-dim">${nf.route}</span>
-          </div>
-        </div>
-      </div>
+  const u = PAGES[lang].ui;
+  const home = route("home", lang);
+  return head({ lang, title: nf.title, description: nf.description, noindex: true, bodyClass: "nf-page" }) + `
+<a class="skip-link" href="#conteudo">${u.skip}</a>
+<header class="nf-header">
+  <a href="${home}" class="nav-brand-wrap" aria-label="${u.brandAria}">
+    <span class="glyph">
+      <picture>
+        <source srcset="/img/logo_byte.webp" type="image/webp" />
+        <img src="/img/logo_byte_64.png" alt="" width="32" height="32" />
+      </picture>
+    </span>
+    <span>${BRAND}</span>
+  </a>
+  ${langSwitch(lang, "home")}
+</header>
+<main id="conteudo" class="nf-main">
+  <section class="nf-window" aria-labelledby="nf-title">
+    <div class="nf-window-bar">
+      <span class="mono">${nf.eyebrow}</span>
+      <a class="nf-close" href="${home}" aria-label="${nf.home}">
+        <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg>
+      </a>
+    </div>
+    <div class="nf-copy">
+      <h1 class="display" id="nf-title">${nf.h1}</h1>
+      <p>${nf.lead}</p>
+      <a href="${home}" class="btn btn-accent">${nf.home}</a>
     </div>
   </section>
 </main>
-<script src="${asset("/404.js")}" defer></script>
-` +
-    footer(lang)
-  );
+<footer class="nf-footer">${u.footer.rights}</footer>
+</body>
+</html>
+`;
 }
 
 /* ------------------------------------------------------------------ */
