@@ -81,8 +81,8 @@ const INSTAGRAM = "https://www.instagram.com/agenciabyte.ia";
 const LINKEDIN = "https://www.linkedin.com/company/byte-agencia";
 // Clientes citados na home (mesma lista de CLIENT_LOGOS em app-2.jsx).
 const CASE_SLUGS = ["divina-argila", "cargon", "malisky"]; // casos de clientes com página própria (/clientes/<slug>)
-// Serviço → caso cuja frase do cliente aparece na página do serviço.
-const SERVICE_CASE = { "integracao-de-sistemas": "divina-argila", "dados-e-power-bi": "cargon" };
+// Serviço → caso relacionado; mostra o depoimento quando houver, ou o resumo.
+const SERVICE_CASE = { "desenvolvimento-de-software": "malisky", "integracao-de-sistemas": "divina-argila", "dados-e-power-bi": "cargon" };
 const CLIENTS = [
   ["Divina Argila", "https://divinaargila.com.br/"],
   ["Bouwman", "https://bouwman.com.br/"],
@@ -185,7 +185,7 @@ function hreflangLinks(key) {
   ].join("\n");
 }
 
-function head({ lang, key, title, description, jsonld, noindex = false, extraHead = "", bodyClass = "" }) {
+function head({ lang, key, title, description, jsonld, noindex = false, extraHead = "", bodyClass = "", ogType = "website" }) {
   const m = LANG_META[lang];
   const url = key ? abs(route(key, lang)) : "";
   return `<!doctype html>
@@ -200,7 +200,7 @@ ${noindex ? '<meta name="robots" content="noindex, follow" />' : `<meta name="ro
 ${hreflangLinks(key)}
 
 <!-- Open Graph -->
-<meta property="og:type" content="website" />
+<meta property="og:type" content="${esc(ogType)}" />
 <meta property="og:url" content="${url}" />
 <meta property="og:title" content="${esc(title)}" />
 <meta property="og:description" content="${esc(description)}" />
@@ -677,6 +677,7 @@ ${h.faq.map((f) => `      <h3>${f.q}</h3>
 function servicePage(lang, s) {
   const p = PAGES[lang];
   const key = `svc:${s.slug}`;
+  const clientCase = p.cases[SERVICE_CASE[s.slug]];
   const trail = [[route("home", lang), p.ui.crumbHome], [route("services", lang), p.ui.nav.services], [s.path, s.name]];
   const jsonld = {
     "@context": "https://schema.org",
@@ -764,8 +765,10 @@ function servicePage(lang, s) {
   </section>
   ` : ""}${SERVICE_CASE[s.slug] ? `<section class="page-section">
     <div class="wrap">
-      <div class="eyebrow"><span class="dot" style="--dot-color:#3B82F6"></span>${p.caseUi.quoteEyebrow}</div>
-      ${caseQuote(lang, SERVICE_CASE[s.slug], { link: true })}
+      <div class="eyebrow"><span class="dot" style="--dot-color:#3B82F6"></span>${clientCase.quote ? p.caseUi.quoteEyebrow : p.caseUi.eyebrow}</div>
+      ${clientCase.quote ? caseQuote(lang, SERVICE_CASE[s.slug], { link: true }) : `<h2 class="display">${clientCase.h1}</h2>
+      <p class="muted bling-intro">${clientCase.summary}</p>
+      <p class="case-visit"><a href="${route(`case:${SERVICE_CASE[s.slug]}`, lang)}" class="ul-link">${p.caseUi.read}: ${clientCase.name}</a></p>`}
     </div>
   </section>
   ` : ""}${s.slug === "automacao-com-ia" && lang === "pt" ? `<section class="page-section">
@@ -820,8 +823,8 @@ function casePage(lang, slug) {
         mainEntityOfPage: SITE + path,
         inLanguage: LANG_META[lang].html,
         about: { "@type": "Organization", name: c.name, url: clientUrl },
-        author: { "@id": `${SITE}/#organization` },
-        publisher: { "@id": `${SITE}/#organization` },
+        author: { "@type": "Organization", "@id": `${SITE}/#organization`, name: BRAND, url: SITE },
+        publisher: { "@type": "Organization", "@id": `${SITE}/#organization`, name: BRAND, url: SITE },
       },
       ...(c.quote ? [{
         "@type": "Review",
@@ -839,7 +842,7 @@ function casePage(lang, slug) {
     ],
   };
   return (
-    head({ lang, key, title: c.title, description: c.description, jsonld }) +
+    head({ lang, key, title: c.title, description: c.description, jsonld, ogType: "article" }) +
     nav(lang, key, "") +
     `
 <main id="conteudo">
@@ -2323,6 +2326,15 @@ console.log("✓ sitemap.xml");
     `- ${md(route("usecases", "pt"), "Casos de uso de IA")}: atendimento no WhatsApp, leitura de documentos, triagem, rotinas administrativas e relatórios.`,
     `- ${md(route("blog:ia-pme", "pt"), IA_PME.crumb)}: os processos que se pagam primeiro, os que não valem e um checklist de prontidão.`,
     `- ${md(route("transformation", "pt"), "Antes e depois da automação")}.`,
+    "",
+    "## Casos de clientes",
+    ...CASE_SLUGS.map((slug) => `- **${md(route(`case:${slug}`, "pt"), P.cases[slug].h1)}.** ${P.cases[slug].summary}${quote(slug)}`),
+    "",
+    "## Clientes",
+    CLIENTS.map(([name, url]) => {
+      const slug = CASE_SLUGS.find((x) => P.cases[x].name === name);
+      return md(slug ? route(`case:${slug}`, "pt") : url, name);
+    }).join(", ") + ".",
     "",
     "",
   ].join("\n");

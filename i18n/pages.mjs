@@ -153,6 +153,7 @@ const pt = {
   },
   caseUi: {
     eyebrow: "Caso de cliente", clients: "Clientes", statsEyebrow: "Em números",
+    read: "Conhecer o case",
     qaEyebrow: "O caso em perguntas", qaTitle: "Como foi o projeto.",
     visit: "Site da", quoteEyebrow: "O que o cliente diz", quoteBy: "cliente da Agência Byte",
     cta: "Quer algo parecido para a sua operação?",
@@ -517,6 +518,7 @@ const en = {
   },
   caseUi: {
     eyebrow: "Client case", clients: "Clients", statsEyebrow: "In numbers",
+    read: "Read the case study",
     qaEyebrow: "The case in questions", qaTitle: "How the project went.",
     visit: "Website of", quoteEyebrow: "What the client says", quoteBy: "Agência Byte client",
     cta: "Want something similar for your operation?",
@@ -875,6 +877,7 @@ const es = {
   },
   caseUi: {
     eyebrow: "Caso de cliente", clients: "Clientes", statsEyebrow: "En números",
+    read: "Conocer el caso",
     qaEyebrow: "El caso en preguntas", qaTitle: "Cómo fue el proyecto.",
     visit: "Sitio de", quoteEyebrow: "Lo que dice el cliente", quoteBy: "cliente de Agência Byte",
     cta: "¿Quieres algo parecido para tu operación?",

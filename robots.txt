@@ -1,3 +1,5 @@
+# Acesso público aos cases em /clientes/, /en/clients/ e /es/clientes/.
+# As URLs e suas versões por idioma estão no sitemap principal abaixo.
 User-agent: *
 Allow: /
 
