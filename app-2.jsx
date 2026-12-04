@@ -66,6 +66,7 @@ const CLIENT_LOGOS = [
   { name: 'Aline Nail',   url: 'https://www.instagram.com/alinebukowski.naildesigner/' },
   { name: 'StarTrade',    url: 'https://startrade.com.br/' },
   { name: 'CargOn', url: 'https://cargon.com.br/', caseSlug: 'cargon' },
+  { name: 'Malisky Posto de Molas', caseSlug: 'malisky' },
 ];
 
 
@@ -83,7 +84,7 @@ function Clients(){
           {CLIENT_LOGOS.map(({ name, url, caseSlug }) => {
             const style = {fontSize:24, letterSpacing:'-0.01em', color:'var(--ink-3)', opacity:.7, textDecoration:'none', transition:'opacity .2s, color .2s'};
             if (caseSlug) return (
-              <a key={name} href={caseRoute(caseSlug, LANG)} className="client-logo-link display" style={{...style, display:'inline-flex', alignItems:'baseline', gap:8}}>{name}<span style={{color:'var(--accent)'}}>·</span><span className="mono" style={{fontSize:11, letterSpacing:'.06em', textTransform:'uppercase', color:'var(--accent)'}}>{T.clients.caseTag} →</span></a>
+              <a key={name} href={caseRoute(caseSlug, LANG)} className="client-logo-link display" style={{...style, display:'inline-flex', alignItems:'baseline', flexWrap:'wrap', justifyContent:'center', textAlign:'center', gap:8}}><span>{name}<span style={{color:'var(--accent)', marginLeft:8}}>·</span></span><span className="mono" style={{fontSize:11, letterSpacing:'.06em', textTransform:'uppercase', color:'var(--accent)', whiteSpace:'nowrap'}}>{T.clients.caseTag} →</span></a>
             );
             return <a key={name} href={url} target="_blank" rel="noopener noreferrer" className="client-logo-link display" style={style}>{name}<span style={{color:'var(--accent)'}}>·</span></a>;
           })}

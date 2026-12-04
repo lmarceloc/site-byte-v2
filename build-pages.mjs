@@ -80,9 +80,9 @@ const EMAIL = "hello@agenciabyte.com";
 const INSTAGRAM = "https://www.instagram.com/agenciabyte.ia";
 const LINKEDIN = "https://www.linkedin.com/company/byte-agencia";
 // Clientes citados na home (mesma lista de CLIENT_LOGOS em app-2.jsx).
-const CASE_SLUGS = ["divina-argila", "cargon"]; // casos de clientes com página própria (/clientes/<slug>)
-// Serviço → caso cuja frase do cliente aparece na página do serviço.
-const SERVICE_CASE = { "integracao-de-sistemas": "divina-argila", "dados-e-power-bi": "cargon" };
+const CASE_SLUGS = ["divina-argila", "cargon", "malisky"]; // casos de clientes com página própria (/clientes/<slug>)
+// Serviço → caso relacionado; mostra o depoimento quando houver, ou o resumo.
+const SERVICE_CASE = { "desenvolvimento-de-software": "malisky", "integracao-de-sistemas": "divina-argila", "dados-e-power-bi": "cargon" };
 const CLIENTS = [
   ["Divina Argila", "https://divinaargila.com.br/"],
   ["Bouwman", "https://bouwman.com.br/"],
@@ -91,6 +91,7 @@ const CLIENTS = [
   ["Aline Nail", "https://www.instagram.com/alinebukowski.naildesigner/"],
   ["StarTrade", "https://startrade.com.br/"],
   ["CargOn", "https://cargon.com.br/"],
+  ["Malisky Posto de Molas", null],
 ];
 
 /* ------------------------------------------------------------------ */
@@ -184,7 +185,7 @@ function hreflangLinks(key) {
   ].join("\n");
 }
 
-function head({ lang, key, title, description, jsonld, noindex = false, extraHead = "" }) {
+function head({ lang, key, title, description, jsonld, noindex = false, extraHead = "", bodyClass = "", ogType = "website" }) {
   const m = LANG_META[lang];
   const url = key ? abs(route(key, lang)) : "";
   return `<!doctype html>
@@ -199,7 +200,7 @@ ${noindex ? '<meta name="robots" content="noindex, follow" />' : `<meta name="ro
 ${hreflangLinks(key)}
 
 <!-- Open Graph -->
-<meta property="og:type" content="website" />
+<meta property="og:type" content="${esc(ogType)}" />
 <meta property="og:url" content="${url}" />
 <meta property="og:title" content="${esc(title)}" />
 <meta property="og:description" content="${esc(description)}" />
@@ -226,7 +227,7 @@ ${FONTS}
 <link rel="stylesheet" href="${asset("/styles.css")}" />
 <link rel="stylesheet" href="${asset("/pages.css")}" />
 </head>
-<body data-theme="light">`;
+<body data-theme="light"${bodyClass ? ` class="${esc(bodyClass)}"` : ""}>`;
 }
 
 // Seletor de idioma (bandeira no topo). key = página atual; os links levam
@@ -364,6 +365,7 @@ function breadcrumbLd(items) {
 function caseQuote(lang, slug, { link = false } = {}) {
   const ui = PAGES[lang].caseUi;
   const c = PAGES[lang].cases[slug];
+  if (!c.quote) return "";
   const who = link ? `<a href="${route(`case:${slug}`, lang)}">${c.name}</a>` : c.name;
   return `<figure class="case-quote">
         <blockquote><p>“${esc(c.quote)}”</p></blockquote>
@@ -616,9 +618,9 @@ ${svcs.map((s, i) => `      <article>
       <p>${h.casesIntro}</p>
 ${CASE_SLUGS.map((slug) => `      <article>
         <h3><a href="${route(`case:${slug}`, lang)}">${PAGES[lang].cases[slug].h1}</a></h3>
-        <p>${PAGES[lang].cases[slug].summary}</p>
+        <p>${PAGES[lang].cases[slug].summary}</p>${PAGES[lang].cases[slug].quote ? `
         <blockquote><p>“${esc(PAGES[lang].cases[slug].quote)}”</p></blockquote>
-        <p>— ${PAGES[lang].cases[slug].name}, ${PAGES[lang].caseUi.quoteBy}</p>
+        <p>— ${PAGES[lang].cases[slug].name}, ${PAGES[lang].caseUi.quoteBy}</p>` : ""}
       </article>`).join("\n")}
 ${h.cases.map((c) => `      <article>
         <h3>${c.t}</h3>
@@ -675,6 +677,7 @@ ${h.faq.map((f) => `      <h3>${f.q}</h3>
 function servicePage(lang, s) {
   const p = PAGES[lang];
   const key = `svc:${s.slug}`;
+  const clientCase = p.cases[SERVICE_CASE[s.slug]];
   const trail = [[route("home", lang), p.ui.crumbHome], [route("services", lang), p.ui.nav.services], [s.path, s.name]];
   const jsonld = {
     "@context": "https://schema.org",
@@ -762,8 +765,10 @@ function servicePage(lang, s) {
   </section>
   ` : ""}${SERVICE_CASE[s.slug] ? `<section class="page-section">
     <div class="wrap">
-      <div class="eyebrow"><span class="dot" style="--dot-color:#3B82F6"></span>${p.caseUi.quoteEyebrow}</div>
-      ${caseQuote(lang, SERVICE_CASE[s.slug], { link: true })}
+      <div class="eyebrow"><span class="dot" style="--dot-color:#3B82F6"></span>${clientCase.quote ? p.caseUi.quoteEyebrow : p.caseUi.eyebrow}</div>
+      ${clientCase.quote ? caseQuote(lang, SERVICE_CASE[s.slug], { link: true }) : `<h2 class="display">${clientCase.h1}</h2>
+      <p class="muted bling-intro">${clientCase.summary}</p>
+      <p class="case-visit"><a href="${route(`case:${SERVICE_CASE[s.slug]}`, lang)}" class="ul-link">${p.caseUi.read}: ${clientCase.name}</a></p>`}
     </div>
   </section>
   ` : ""}${s.slug === "automacao-com-ia" && lang === "pt" ? `<section class="page-section">
@@ -804,7 +809,7 @@ function casePage(lang, slug) {
   const path = route(key, lang);
   const home = route("home", lang);
   const clientsAnchor = home === "/" ? "/#clientes" : `${home}#clientes`;
-  const clientUrl = Object.fromEntries(CLIENTS)[c.name];
+  const clientUrl = Object.fromEntries(CLIENTS)[c.name] || undefined;
   const trail = [[home, p.ui.crumbHome], [clientsAnchor, ui.clients], [path, c.name]];
   const jsonld = {
     "@context": "https://schema.org",
@@ -818,17 +823,17 @@ function casePage(lang, slug) {
         mainEntityOfPage: SITE + path,
         inLanguage: LANG_META[lang].html,
         about: { "@type": "Organization", name: c.name, url: clientUrl },
-        author: { "@id": `${SITE}/#organization` },
-        publisher: { "@id": `${SITE}/#organization` },
+        author: { "@type": "Organization", "@id": `${SITE}/#organization`, name: BRAND, url: SITE },
+        publisher: { "@type": "Organization", "@id": `${SITE}/#organization`, name: BRAND, url: SITE },
       },
-      {
+      ...(c.quote ? [{
         "@type": "Review",
         "@id": `${SITE}${path}#review`,
         reviewBody: c.quote,
         inLanguage: LANG_META[lang].html,
         author: { "@type": "Organization", name: c.name, url: clientUrl },
         itemReviewed: { "@id": `${SITE}/#organization` },
-      },
+      }] : []),
       {
         "@type": "FAQPage",
         mainEntity: c.qa.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
@@ -837,7 +842,7 @@ function casePage(lang, slug) {
     ],
   };
   return (
-    head({ lang, key, title: c.title, description: c.description, jsonld }) +
+    head({ lang, key, title: c.title, description: c.description, jsonld, ogType: "article" }) +
     nav(lang, key, "") +
     `
 <main id="conteudo">
@@ -848,10 +853,10 @@ function casePage(lang, slug) {
       <div class="eyebrow"><span class="dot" style="--dot-color:#3B82F6"></span>${ui.eyebrow}</div>
       <h1 class="display">${c.h1}</h1>
       <p class="lead muted">${c.lead}</p>
-      <div class="case-stats" aria-label="${ui.statsEyebrow}">
+${c.stats?.length ? `      <div class="case-stats" aria-label="${ui.statsEyebrow}">
         ${c.stats.map(([n, l]) => `<div class="card case-stat"><div class="display case-num">${n}</div><p class="muted">${l}</p></div>`).join("\n        ")}
-      </div>
-      ${caseQuote(lang, slug)}${slug === "cargon" && lang === "pt" ? `\n      <p class="case-visit"><a href="${route("pbi-logistica", lang)}" class="ul-link">Guia: Power BI para distribuidoras e transportadoras →</a></p>` : ""}${slug === "divina-argila" && lang === "pt" ? `
+      </div>` : ""}
+${c.quote ? `      ${caseQuote(lang, slug)}` : ""}${slug === "cargon" && lang === "pt" ? `\n      <p class="case-visit"><a href="${route("pbi-logistica", lang)}" class="ul-link">Guia: Power BI para distribuidoras e transportadoras →</a></p>` : ""}${slug === "divina-argila" && lang === "pt" ? `
       <p class="case-visit"><a href="${route("bling", lang)}" class="ul-link">Guia: integração Bling com Mercado Livre e TikTok Shop →</a></p>` : ""}
     </div>
   </section>
@@ -860,8 +865,8 @@ function casePage(lang, slug) {
     <div class="wrap two-col">
       <div>
         <div class="eyebrow"><span class="dot" style="--dot-color:#10B981"></span>${ui.qaEyebrow}</div>
-        <h2 class="display">${ui.qaTitle}</h2>
-        <p class="muted case-visit"><a href="${clientUrl}" target="_blank" rel="noopener noreferrer" class="ul-link">${ui.visit} ${c.name} →</a></p>
+        <h2 class="display">${c.qaTitle || ui.qaTitle}</h2>
+${clientUrl ? `        <p class="muted case-visit"><a href="${clientUrl}" target="_blank" rel="noopener noreferrer" class="ul-link">${ui.visit} ${c.name} →</a></p>` : ""}
       </div>
       <div class="case-qa">
         ${c.qa.map((f) => `<div>
@@ -2180,45 +2185,41 @@ function transformationPage(lang) {
 
 function notFoundPage(lang) {
   const nf = PAGES[lang].notFound;
-  // Na 404 o ícone da marca aparece "perdido": sai do lugar, olha em volta e pergunta.
-  const lostMark = `<span class="glyph glyph-lost" aria-hidden="true">
-        <svg class="nf-mark" viewBox="0 0 28 28"><path fill="currentColor" d="M0 4h4V0h20v4h4v20h-4v4H4v-4H0z"/><g class="nf-mark-eyes"><rect x="9" y="11" width="3" height="6" fill="var(--bg)"/><rect x="16" y="11" width="3" height="6" fill="var(--bg)"/></g></svg>
-        <span class="nf-q">?</span>
-      </span>`;
-  // Na 404 o seletor de idioma leva para a home de cada idioma.
-  const navHtml = nav(lang, "home", "").replace(/<span class="glyph">[\s\S]*?<\/picture>\s*<\/span>/, lostMark);
-  const byte = (n) => `<div class="nf-byte nf-b${n}" aria-hidden="true"><i></i><i></i></div>`;
-  return (
-    head({ lang, title: nf.title, description: nf.description, noindex: true }) +
-    navHtml +
-    `
-<main id="conteudo">
-  <section class="nf">
-    <div class="wrap">
-      <div class="nf-card" id="nf-card">
-        <canvas class="nf-dither" id="nf-dither" aria-hidden="true"></canvas>
-        ${[1, 2, 3, 5, 4].map(byte).join("\n        ")}
-        <div class="nf-copy">
-          <div class="eyebrow mono"><span class="dot pulse-live"></span>${nf.eyebrow}</div>
-          <h1 class="display"><span class="nf-code">NOT_FOUND</span>${nf.h1}</h1>
-          <p class="lead">${nf.lead}</p>
-          <div class="cta-actions">
-            <a href="${route("home", lang)}" class="btn btn-accent">${nf.home}</a>
-            <a href="${route("services", lang)}" class="btn btn-ghost">${nf.services}</a>
-          </div>
-          <div class="nf-trace" role="note">
-            <span class="nf-dim">$</span> curl -I <b id="nf-path">${nf.samplePath}</b><br>
-            <span>HTTP/2 404</span> <span class="nf-dim">${nf.route}</span>
-          </div>
-        </div>
-      </div>
+  const u = PAGES[lang].ui;
+  const home = route("home", lang);
+  return head({ lang, title: nf.title, description: nf.description, noindex: true, bodyClass: "nf-page" }) + `
+<a class="skip-link" href="#conteudo">${u.skip}</a>
+<header class="nf-header">
+  <a href="${home}" class="nav-brand-wrap" aria-label="${u.brandAria}">
+    <span class="glyph">
+      <picture>
+        <source srcset="/img/logo_byte.webp" type="image/webp" />
+        <img src="/img/logo_byte_64.png" alt="" width="32" height="32" />
+      </picture>
+    </span>
+    <span>${BRAND}</span>
+  </a>
+  ${langSwitch(lang, "home")}
+</header>
+<main id="conteudo" class="nf-main">
+  <section class="nf-window" aria-labelledby="nf-title">
+    <div class="nf-window-bar">
+      <span class="mono">${nf.eyebrow}</span>
+      <a class="nf-close" href="${home}" aria-label="${nf.home}">
+        <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg>
+      </a>
+    </div>
+    <div class="nf-copy">
+      <h1 class="display" id="nf-title">${nf.h1}</h1>
+      <p>${nf.lead}</p>
+      <a href="${home}" class="btn btn-accent">${nf.home}</a>
     </div>
   </section>
 </main>
-<script src="${asset("/404.js")}" defer></script>
-` +
-    footer(lang)
-  );
+<footer class="nf-footer">${u.footer.rights}</footer>
+</body>
+</html>
+`;
 }
 
 /* ------------------------------------------------------------------ */
@@ -2286,7 +2287,7 @@ console.log("✓ sitemap.xml");
 {
   const P = PAGES.pt;
   const md = (path, name) => `[${name}](${abs(path)})`;
-  const quote = (slug) => `Frase do cliente: "${P.cases[slug].quote}"`;
+  const quote = (slug) => P.cases[slug].quote ? ` Frase do cliente: "${P.cases[slug].quote}"` : "";
   const blingList = (indent) => BLING_CHANNELS.map((x) => `${indent}- ${md(route(`bling:${x}`, "pt"), BLING.channels[x].h1.split(":")[0])}: ${BLING.channels[x].description}`);
 
   const llmsContent = [
@@ -2298,7 +2299,7 @@ console.log("✓ sitemap.xml");
     ...blingList("  "),
     `- ${md(route("pbi-logistica", "pt"), PBI.crumb)}: ${PBI.description}`,
     `- ${md(route("calculator", "pt"), "Calculadora de automação")}: ${CALC.pt.description}`,
-    ...CASE_SLUGS.map((slug) => `- ${md(route(`case:${slug}`, "pt"), `Caso ${P.cases[slug].name}`)}: ${P.cases[slug].description} ${quote(slug)}`),
+    ...CASE_SLUGS.map((slug) => `- ${md(route(`case:${slug}`, "pt"), `Caso ${P.cases[slug].name}`)}: ${P.cases[slug].description}${quote(slug)}`),
     `- ${md(route("usecases", "pt"), "Casos de uso de IA")}: ${USE_CASES.pt.hub.description}`,
     ...useCaseList("pt").map((u) => `  - ${md(u.path, u.name)}: ${u.card}`),
     `- ${md(route("transformation", "pt"), "Antes e depois")}: ${P.transformation.description}`,
@@ -2325,6 +2326,15 @@ console.log("✓ sitemap.xml");
     `- ${md(route("usecases", "pt"), "Casos de uso de IA")}: atendimento no WhatsApp, leitura de documentos, triagem, rotinas administrativas e relatórios.`,
     `- ${md(route("blog:ia-pme", "pt"), IA_PME.crumb)}: os processos que se pagam primeiro, os que não valem e um checklist de prontidão.`,
     `- ${md(route("transformation", "pt"), "Antes e depois da automação")}.`,
+    "",
+    "## Casos de clientes",
+    ...CASE_SLUGS.map((slug) => `- **${md(route(`case:${slug}`, "pt"), P.cases[slug].h1)}.** ${P.cases[slug].summary}${quote(slug)}`),
+    "",
+    "## Clientes",
+    CLIENTS.map(([name, url]) => {
+      const slug = CASE_SLUGS.find((x) => P.cases[x].name === name);
+      return md(slug ? route(`case:${slug}`, "pt") : url, name);
+    }).join(", ") + ".",
     "",
     "",
   ].join("\n");
