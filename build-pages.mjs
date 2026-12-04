@@ -80,7 +80,7 @@ const EMAIL = "hello@agenciabyte.com";
 const INSTAGRAM = "https://www.instagram.com/agenciabyte.ia";
 const LINKEDIN = "https://www.linkedin.com/company/byte-agencia";
 // Clientes citados na home (mesma lista de CLIENT_LOGOS em app-2.jsx).
-const CASE_SLUGS = ["divina-argila", "cargon"]; // casos de clientes com página própria (/clientes/<slug>)
+const CASE_SLUGS = ["divina-argila", "cargon", "malisky"]; // casos de clientes com página própria (/clientes/<slug>)
 // Serviço → caso cuja frase do cliente aparece na página do serviço.
 const SERVICE_CASE = { "integracao-de-sistemas": "divina-argila", "dados-e-power-bi": "cargon" };
 const CLIENTS = [
@@ -91,6 +91,7 @@ const CLIENTS = [
   ["Aline Nail", "https://www.instagram.com/alinebukowski.naildesigner/"],
   ["StarTrade", "https://startrade.com.br/"],
   ["CargOn", "https://cargon.com.br/"],
+  ["Malisky Posto de Molas", null],
 ];
 
 /* ------------------------------------------------------------------ */
@@ -364,6 +365,7 @@ function breadcrumbLd(items) {
 function caseQuote(lang, slug, { link = false } = {}) {
   const ui = PAGES[lang].caseUi;
   const c = PAGES[lang].cases[slug];
+  if (!c.quote) return "";
   const who = link ? `<a href="${route(`case:${slug}`, lang)}">${c.name}</a>` : c.name;
   return `<figure class="case-quote">
         <blockquote><p>“${esc(c.quote)}”</p></blockquote>
@@ -616,9 +618,9 @@ ${svcs.map((s, i) => `      <article>
       <p>${h.casesIntro}</p>
 ${CASE_SLUGS.map((slug) => `      <article>
         <h3><a href="${route(`case:${slug}`, lang)}">${PAGES[lang].cases[slug].h1}</a></h3>
-        <p>${PAGES[lang].cases[slug].summary}</p>
+        <p>${PAGES[lang].cases[slug].summary}</p>${PAGES[lang].cases[slug].quote ? `
         <blockquote><p>“${esc(PAGES[lang].cases[slug].quote)}”</p></blockquote>
-        <p>— ${PAGES[lang].cases[slug].name}, ${PAGES[lang].caseUi.quoteBy}</p>
+        <p>— ${PAGES[lang].cases[slug].name}, ${PAGES[lang].caseUi.quoteBy}</p>` : ""}
       </article>`).join("\n")}
 ${h.cases.map((c) => `      <article>
         <h3>${c.t}</h3>
@@ -804,7 +806,7 @@ function casePage(lang, slug) {
   const path = route(key, lang);
   const home = route("home", lang);
   const clientsAnchor = home === "/" ? "/#clientes" : `${home}#clientes`;
-  const clientUrl = Object.fromEntries(CLIENTS)[c.name];
+  const clientUrl = Object.fromEntries(CLIENTS)[c.name] || undefined;
   const trail = [[home, p.ui.crumbHome], [clientsAnchor, ui.clients], [path, c.name]];
   const jsonld = {
     "@context": "https://schema.org",
@@ -821,14 +823,14 @@ function casePage(lang, slug) {
         author: { "@id": `${SITE}/#organization` },
         publisher: { "@id": `${SITE}/#organization` },
       },
-      {
+      ...(c.quote ? [{
         "@type": "Review",
         "@id": `${SITE}${path}#review`,
         reviewBody: c.quote,
         inLanguage: LANG_META[lang].html,
         author: { "@type": "Organization", name: c.name, url: clientUrl },
         itemReviewed: { "@id": `${SITE}/#organization` },
-      },
+      }] : []),
       {
         "@type": "FAQPage",
         mainEntity: c.qa.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
@@ -848,10 +850,10 @@ function casePage(lang, slug) {
       <div class="eyebrow"><span class="dot" style="--dot-color:#3B82F6"></span>${ui.eyebrow}</div>
       <h1 class="display">${c.h1}</h1>
       <p class="lead muted">${c.lead}</p>
-      <div class="case-stats" aria-label="${ui.statsEyebrow}">
+${c.stats?.length ? `      <div class="case-stats" aria-label="${ui.statsEyebrow}">
         ${c.stats.map(([n, l]) => `<div class="card case-stat"><div class="display case-num">${n}</div><p class="muted">${l}</p></div>`).join("\n        ")}
-      </div>
-      ${caseQuote(lang, slug)}${slug === "cargon" && lang === "pt" ? `\n      <p class="case-visit"><a href="${route("pbi-logistica", lang)}" class="ul-link">Guia: Power BI para distribuidoras e transportadoras →</a></p>` : ""}${slug === "divina-argila" && lang === "pt" ? `
+      </div>` : ""}
+${c.quote ? `      ${caseQuote(lang, slug)}` : ""}${slug === "cargon" && lang === "pt" ? `\n      <p class="case-visit"><a href="${route("pbi-logistica", lang)}" class="ul-link">Guia: Power BI para distribuidoras e transportadoras →</a></p>` : ""}${slug === "divina-argila" && lang === "pt" ? `
       <p class="case-visit"><a href="${route("bling", lang)}" class="ul-link">Guia: integração Bling com Mercado Livre e TikTok Shop →</a></p>` : ""}
     </div>
   </section>
@@ -860,8 +862,8 @@ function casePage(lang, slug) {
     <div class="wrap two-col">
       <div>
         <div class="eyebrow"><span class="dot" style="--dot-color:#10B981"></span>${ui.qaEyebrow}</div>
-        <h2 class="display">${ui.qaTitle}</h2>
-        <p class="muted case-visit"><a href="${clientUrl}" target="_blank" rel="noopener noreferrer" class="ul-link">${ui.visit} ${c.name} →</a></p>
+        <h2 class="display">${c.qaTitle || ui.qaTitle}</h2>
+${clientUrl ? `        <p class="muted case-visit"><a href="${clientUrl}" target="_blank" rel="noopener noreferrer" class="ul-link">${ui.visit} ${c.name} →</a></p>` : ""}
       </div>
       <div class="case-qa">
         ${c.qa.map((f) => `<div>
@@ -2286,7 +2288,7 @@ console.log("✓ sitemap.xml");
 {
   const P = PAGES.pt;
   const md = (path, name) => `[${name}](${abs(path)})`;
-  const quote = (slug) => `Frase do cliente: "${P.cases[slug].quote}"`;
+  const quote = (slug) => P.cases[slug].quote ? ` Frase do cliente: "${P.cases[slug].quote}"` : "";
   const blingList = (indent) => BLING_CHANNELS.map((x) => `${indent}- ${md(route(`bling:${x}`, "pt"), BLING.channels[x].h1.split(":")[0])}: ${BLING.channels[x].description}`);
 
   const llmsContent = [
@@ -2298,7 +2300,7 @@ console.log("✓ sitemap.xml");
     ...blingList("  "),
     `- ${md(route("pbi-logistica", "pt"), PBI.crumb)}: ${PBI.description}`,
     `- ${md(route("calculator", "pt"), "Calculadora de automação")}: ${CALC.pt.description}`,
-    ...CASE_SLUGS.map((slug) => `- ${md(route(`case:${slug}`, "pt"), `Caso ${P.cases[slug].name}`)}: ${P.cases[slug].description} ${quote(slug)}`),
+    ...CASE_SLUGS.map((slug) => `- ${md(route(`case:${slug}`, "pt"), `Caso ${P.cases[slug].name}`)}: ${P.cases[slug].description}${quote(slug)}`),
     `- ${md(route("usecases", "pt"), "Casos de uso de IA")}: ${USE_CASES.pt.hub.description}`,
     ...useCaseList("pt").map((u) => `  - ${md(u.path, u.name)}: ${u.card}`),
     `- ${md(route("transformation", "pt"), "Antes e depois")}: ${P.transformation.description}`,
