@@ -166,6 +166,10 @@ const pt = {
       h1: "Malisky: serviço comprovado, manutenção acompanhada",
       lead: "O sistema sob medida conecta o trabalho da oficina ao cuidado contínuo com a frota: registra o antes e depois, reúne evidências para respaldar a garantia do serviço e organiza o retorno dos clientes para a manutenção preventiva.",
       summary: "A Malisky Posto de Molas reúne registros da equipe, fotos de antes e depois e o histórico de cada atendimento em um sistema sob medida. A oficina tem material para comprovar o serviço, apoiar a análise de garantia e gerenciar os retornos de manutenção preventiva da frota dos clientes.",
+      quote: "Era exatamente isso que eu precisava. O objetivo desse documento é criar um laudo de serviço, atestando tudo o que foi feito para não ficar dúvida para o cliente. Na verdade, superou as expectativas.",
+      quoteAuthor: "William",
+      quoteRole: "Sócio Proprietário",
+      quoteOrganization: "Posto de Molas Malisky",
       qaTitle: "Comprovar o serviço. Acompanhar o próximo retorno.",
       qa: [
         { q: "Quem é a Malisky Posto de Molas?", a: "A Malisky é uma oficina que atende a manutenção de veículos e frotas. Além de executar o serviço, precisa mostrar ao cliente o que foi feito e acompanhar os próximos cuidados com a frota." },

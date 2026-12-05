@@ -366,11 +366,33 @@ function caseQuote(lang, slug, { link = false } = {}) {
   const ui = PAGES[lang].caseUi;
   const c = PAGES[lang].cases[slug];
   if (!c.quote) return "";
-  const who = link ? `<a href="${route(`case:${slug}`, lang)}">${c.name}</a>` : c.name;
+  const who = c.quoteAuthor
+    ? `<cite>${esc(c.quoteAuthor)}</cite>`
+    : link ? `<cite><a href="${route(`case:${slug}`, lang)}">${esc(c.name)}</a></cite>` : `<cite>${esc(c.name)}</cite>`;
+  const attribution = c.quoteAuthor
+    ? `${c.quoteRole ? `, ${esc(c.quoteRole)}` : ""}${c.quoteOrganization ? ` (${esc(c.quoteOrganization)})` : ""}`
+    : `, ${ui.quoteBy}`;
   return `<figure class="case-quote">
         <blockquote><p>“${esc(c.quote)}”</p></blockquote>
-        <figcaption>— <cite>${who}</cite>, ${ui.quoteBy}</figcaption>
+        <figcaption>— ${who}${attribution}</figcaption>
       </figure>`;
+}
+
+function caseQuoteAuthor(c, clientUrl) {
+  if (!c.quoteAuthor) return { "@type": "Organization", name: c.name, url: clientUrl };
+  return {
+    "@type": "Person",
+    name: c.quoteAuthor,
+    ...(c.quoteRole ? { jobTitle: c.quoteRole } : {}),
+    ...(c.quoteOrganization ? { worksFor: { "@type": "Organization", name: c.quoteOrganization, url: clientUrl } } : {}),
+  };
+}
+
+function caseQuoteAuthorLine(c, ui) {
+  if (!c.quoteAuthor) return `— ${esc(c.name)}, ${ui.quoteBy}`;
+  const role = c.quoteRole ? `, ${esc(c.quoteRole)}` : "";
+  const organization = c.quoteOrganization ? ` (${esc(c.quoteOrganization)})` : "";
+  return `— ${esc(c.quoteAuthor)}${role}${organization}`;
 }
 
 function processSection(lang) {
@@ -620,7 +642,7 @@ ${CASE_SLUGS.map((slug) => `      <article>
         <h3><a href="${route(`case:${slug}`, lang)}">${PAGES[lang].cases[slug].h1}</a></h3>
         <p>${PAGES[lang].cases[slug].summary}</p>${PAGES[lang].cases[slug].quote ? `
         <blockquote><p>“${esc(PAGES[lang].cases[slug].quote)}”</p></blockquote>
-        <p>— ${PAGES[lang].cases[slug].name}, ${PAGES[lang].caseUi.quoteBy}</p>` : ""}
+        <p>${caseQuoteAuthorLine(PAGES[lang].cases[slug], PAGES[lang].caseUi)}</p>` : ""}
       </article>`).join("\n")}
 ${h.cases.map((c) => `      <article>
         <h3>${c.t}</h3>
@@ -831,7 +853,7 @@ function casePage(lang, slug) {
         "@id": `${SITE}${path}#review`,
         reviewBody: c.quote,
         inLanguage: LANG_META[lang].html,
-        author: { "@type": "Organization", name: c.name, url: clientUrl },
+        author: caseQuoteAuthor(c, clientUrl),
         itemReviewed: { "@id": `${SITE}/#organization` },
       }] : []),
       {
