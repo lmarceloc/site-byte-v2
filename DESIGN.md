@@ -3,6 +3,8 @@ name: Agencia Byte
 description: Engineering agency for companies in a hurry. Custom software, AI automation, systems integration.
 colors:
   live-signal: "#FF6A1A"
+  live-signal-hover: "#E85A0E"
+  live-signal-text: "#C2410C"
   live-signal-soft: "#FFE7D6"
   live-signal-ink: "#1A0A00"
   technical-ivory: "#FAFAF7"
@@ -121,6 +123,8 @@ One signal color, two surface registers, and a complete tonal system for text. E
 ### Primary
 
 - **Live Signal Orange** (`#FF6A1A`): The sole accent. Used on primary CTAs, active pipeline nodes, the eyebrow dot indicator, animated status pulses, and the SVG underline on hero headlines. When this color appears, something is live, active, or requires action.
+- **Live Signal Hover** (`#E85A0E`): Hover state for primary accent CTA buttons.
+- **Live Signal Text** (`#C2410C`): Accessible text-link variant of the orange signal on `#FAFAF7` light surfaces (4.95:1 WCAG AA contrast).
 - **Live Signal Soft** (`#FFE7D6`): The tint wash. Used for focus rings, budget-selector active state backgrounds, and hover backgrounds on accent-adjacent elements. Never used on text.
 - **Live Signal Ink** (`#1A0A00`): Near-black for text placed directly on the orange accent (e.g., the accent button label). Ensures AAA contrast on the signal color.
 
@@ -142,7 +146,7 @@ One signal color, two surface registers, and a complete tonal system for text. E
 
 ### Named Rules
 
-**The Rarity Rule.** Live Signal Orange (`#FF6A1A`) covers at most 10–15% of any given screen. A CTA, a status dot, an active node — that is its full budget. A screen where orange appears on a card icon, a list bullet, a badge, a headline, AND a button has broken the rule. Choose one per screen.
+**The 60-30-10 Ratio & Rarity Rule.** The palette follows a strict 60-30-10 visual budget: 60% Technical Ivory (`#FAFAF7`) for primary reading surfaces, 30% Ink Primary / System Dark (`#0B1020`) for dark sections, structure, and typography, and 10% Live Signal Orange (`#FF6A1A`, plus `#C2410C` for accessible links on light backgrounds) reserved strictly for CTAs, action links, and live status indicators. A screen where orange appears on a card icon, a list bullet, a badge, a headline, AND a button has broken the rule. Choose one per screen.
 
 **The No-Pure-Black Rule.** Neither `#000000` nor `#FFFFFF` appear in this system. Every neutral is tinted toward the deep navy hue family. Pure white or black reads as system default; the tinted versions read as designed.
 
