@@ -444,7 +444,7 @@ function Services(){
                   </li>
                 ))}
               </ul>
-              <a href={s.href} className="ul-link mono" style={{display:'inline-block', marginTop:22, fontSize:13, textDecoration:'none', color:'var(--ink)'}}>{s.more} →</a>
+              <a href={s.href} className="ul-link mono" style={{display:'inline-block', marginTop:22, fontSize:13, textDecoration:'none', color:'var(--accent-text)'}}>{s.more} →</a>
             </div>
           ))}
         </div>

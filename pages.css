@@ -106,8 +106,8 @@ a.nav-brand-wrap:focus-visible{ outline: 2px solid var(--accent); outline-offset
 .related-card > .mono:first-child{ font-size: 12px; }
 .related-card p{ margin: 0 !important; }
 .related-card:focus-visible{ outline: 2px solid var(--accent); outline-offset: 3px; }
-.related-more{ margin-top: auto; padding-top: 8px; font-size: 13px; color: var(--ink); }
-.related-card:hover .related-more{ color: var(--accent-ink); text-decoration: underline; }
+.related-more{ margin-top: auto; padding-top: 8px; font-size: 13px; color: var(--accent-text); }
+.related-card:hover .related-more{ color: var(--accent-text); text-decoration: underline; }
 .mini-list{ list-style: none; padding: 0; margin: 4px 0 0; display: grid; gap: 6px; font-size: 13px; color: var(--ink-2); }
 
 /* antes e depois por área */
@@ -122,7 +122,7 @@ a.nav-brand-wrap:focus-visible{ outline: 2px solid var(--accent); outline-offset
 .ba-tag{ display: inline-block; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; padding: 2px 8px; border-radius: 4px; }
 .ba-tag-before{ background: #F3E6E3; color: #6B2418; }
 .ba-tag-after{ background: #DCEFE5; color: #0F4D36; }
-.ba-link{ display: inline-block; margin-top: 12px; font-size: 13px; text-decoration: none; }
+.ba-link{ display: inline-block; margin-top: 12px; font-size: 13px; text-decoration: none; color: var(--accent-text); }
 @media (max-width: 880px){ .ba-row{ grid-template-columns: 1fr; gap: 16px; } }
 
 /* cta */
