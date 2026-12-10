@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Myelo Pet: NFC and QR Code pet ID tags | Agência Byte</title>
+<meta name="description" content="Custom software for Myelo Pet: an NFC and QR Code tag on the collar opens the pet's profile in the browser, with no app, and puts whoever found the animal in touch with the owner on WhatsApp." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://agenciabyte.com/en/clients/myelo" />
+<link rel="alternate" hreflang="pt-BR" href="https://agenciabyte.com/clientes/myelo" />
+<link rel="alternate" hreflang="en" href="https://agenciabyte.com/en/clients/myelo" />
+<link rel="alternate" hreflang="es" href="https://agenciabyte.com/es/clientes/myelo" />
+<link rel="alternate" hreflang="x-default" href="https://agenciabyte.com/clientes/myelo" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://agenciabyte.com/en/clients/myelo" />
+<meta property="og:title" content="Myelo Pet: NFC and QR Code pet ID tags | Agência Byte" />
+<meta property="og:description" content="Custom software for Myelo Pet: an NFC and QR Code tag on the collar opens the pet's profile in the browser, with no app, and puts whoever found the animal in touch with the owner on WhatsApp." />
+<meta property="og:image" content="https://agenciabyte.com/img/og-image.png?v=2" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="pt_BR" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:site_name" content="Agência Byte" />
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Myelo Pet: NFC and QR Code pet ID tags | Agência Byte" />
+<meta name="twitter:description" content="Custom software for Myelo Pet: an NFC and QR Code tag on the collar opens the pet's profile in the browser, with no app, and puts whoever found the animal in touch with the owner on WhatsApp." />
+<meta name="twitter:image" content="https://agenciabyte.com/img/og-image.png?v=2" />
+
+<meta name="theme-color" content="#FF6A1A" />
+<link rel="icon" href="/img/logo_byte_64.png" sizes="64x64" type="image/png" />
+<link rel="apple-touch-icon" href="/img/logo_byte.png" sizes="180x180" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://agenciabyte.com/en/clients/myelo#article",
+      "headline": "Myelo Pet: a lost pet one tap away from its owner",
+      "description": "Custom software for Myelo Pet: an NFC and QR Code tag on the collar opens the pet's profile in the browser, with no app, and puts whoever found the animal in touch with the owner on WhatsApp.",
+      "url": "https://agenciabyte.com/en/clients/myelo",
+      "mainEntityOfPage": "https://agenciabyte.com/en/clients/myelo",
+      "inLanguage": "en",
+      "about": {
+        "@type": "Organization",
+        "name": "Myelo Pet",
+        "url": "https://myelo.com.br/"
+      },
+      "author": {
+        "@type": "Organization",
+        "@id": "https://agenciabyte.com/#organization",
+        "name": "Agência Byte",
+        "url": "https://agenciabyte.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://agenciabyte.com/#organization",
+        "name": "Agência Byte",
+        "url": "https://agenciabyte.com"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Who is Myelo Pet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Myelo Pet is a pet identification brand: a physical tag attached to the collar of dogs and cats, with an NFC chip and a QR Code. The product is sold on Mercado Livre, Magalu, Amazon and Shopee. It is an Agência Byte client."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What problem does the system solve?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "When a pet gets lost, whoever finds it rarely has a way to reach the owner. With the tag, they just tap their phone (NFC) or point the camera at the QR Code: the pet's profile opens right in the browser, with a photo, care notes and buttons to call the owner. The tag has no battery; the chip is powered by the phone during the scan."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does the owner activate the tag and register the pet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The owner signs in with the ID and secret code that come in the package and registers the name, breed and size, care notes such as allergies and temperament, a photo and two contact numbers, with WhatsApp confirmation. Only someone holding the package can link the tag, and everything can be edited later in the dashboard without replacing the tag."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens when someone finds the pet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They see the public profile and reach the owner in one tap. WhatsApp opens with a ready-made message containing the pet's name and the tag code. Location is only shared if the visitor allows it, and there is no continuous tracking."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does Myelo Pet manage the tags?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "An admin dashboard tracks sales and activations, searches tags and lets the team block a tag: the profile goes offline immediately. The admin imports code batches and generates new batches of 1,000 tags, with the file ready for printing and writing the NFC and QR Code."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is the owner's data protected?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The public profile shows only what is needed to get in touch. The activation code never travels in the URL and is stored as a hash, photos sit in private storage, and every edit is checked on the server so only the owner can change their pet."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does custom software matter for this product?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The tag is only worth something if the profile opens fast, on any phone, at the moment someone finds the animal. A dedicated system covers the whole journey, from purchase to activation, from the public profile to batch management, and runs on Cloudflare's edge, close to whoever is scanning."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://agenciabyte.com/en"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Clients",
+          "item": "https://agenciabyte.com/en#clientes"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Myelo Pet",
+          "item": "https://agenciabyte.com/en/clients/myelo"
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+  (function(){
+    if (!/(^|\.)agenciabyte\.com$/.test(location.hostname) && !/[?&]ph=debug/.test(location.search)) return;
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog&&window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey canRenderSurveyAsync identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing get_explicit_consent_status is_capturing clear_opt_in_out_capturing debug getPageViewId captureTraceFeedback captureTraceMetric".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    var consent = null;
+    try { consent = localStorage.getItem('byte_consent'); } catch (e) {}
+    posthog.init('phc_ox6NgnfM8qYQVLiWC2TTXsB8GU7X5E5xUvVefJdcbt3p', {
+      api_host: location.origin + '/rb',
+      ui_host: 'https://us.posthog.com',
+      defaults: '2026-08-30',
+      person_profiles: 'identified_only',
+      persistence: consent === 'yes' ? 'localStorage+cookie' : 'memory',
+      capture_dead_clicks: true
+    });
+    posthog.register({ site_language: document.documentElement.lang });
+  })();
+</script>
+<script src="/byte.js?v=20e97f792f" defer></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-8SFBNK4KDQ');
+  (function(){
+    var done = false, evts = ['pointerdown','keydown','scroll','touchstart'];
+    function load(){
+      if (done) return; done = true;
+      evts.forEach(function(e){ removeEventListener(e, load); });
+      var g = document.createElement('script');
+      g.async = true; g.src = 'https://www.googletagmanager.com/gtag/js?id=G-8SFBNK4KDQ';
+      document.head.appendChild(g);
+      var a = document.createElement('script');
+      a.async = true; a.src = 'https://assets.apollo.io/micro/website-tracker/tracker.iife.js?nocache=' + Math.random().toString(36).substring(7);
+      a.onload = function(){ window.trackingFunctions.onLoad({ appId: '6a5fc15502199500103f7f77' }); };
+      document.head.appendChild(a);
+    }
+    evts.forEach(function(e){ addEventListener(e, load, { once: true, passive: true }); });
+    addEventListener('load', function(){ setTimeout(load, 4000); });
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Elms+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" media="print" onload="this.media='all'" />
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Elms+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" /></noscript>
+<link rel="stylesheet" href="/styles.css?v=b9ae4ddd32" />
+<link rel="stylesheet" href="/pages.css?v=72d6814145" />
+</head>
+<body data-theme="light"><a class="skip-link" href="#conteudo">Skip to content</a>
+<header class="nav">
+  <div class="nav-inner">
+    <a href="/en" class="nav-brand-wrap" aria-label="Agência Byte, home page">
+      <span class="glyph">
+        <picture>
+          <source srcset="/img/logo_byte.webp" type="image/webp" />
+          <img src="/img/logo_byte_64.png" alt="" width="32" height="32" />
+        </picture>
+      </span>
+      <span>Agência Byte</span>
+    </a>
+    <nav class="nav-pill" aria-label="Main menu">
+      <a href="/en#sobre" class="nav-pill-link">About</a>
+      <a href="/en/transformation" class="nav-pill-link">Before & after</a>
+      <a href="/en/services" class="nav-pill-link">Services</a>
+      <a href="/en#processo" class="nav-pill-link">Process</a>
+      <a href="/en#clientes" class="nav-pill-link">Clients</a>
+      <a href="https://agenciabyte.com/blog/" class="nav-pill-link blog-link">Blog</a>
+    </nav>
+    <div class="nav-cta">
+      <details class="lang-switch">
+        <summary aria-label="Language: English"><span class="lang-flag"><svg viewBox="0 0 28 20" aria-hidden="true" focusable="false"><rect width="28" height="20" fill="#fff"/><path d="M0 0h28v1.54H0zm0 3.08h28v1.54H0zm0 3.08h28v1.54H0zm0 3.08h28v1.54H0zm0 3.08h28v1.54H0zm0 3.08h28v1.54H0zm0 3.08h28V20H0z" fill="#B22234"/><rect width="12" height="10.77" fill="#3C3B6E"/><g fill="#fff"><circle cx="2" cy="1.8" r=".6"/><circle cx="6" cy="1.8" r=".6"/><circle cx="10" cy="1.8" r=".6"/><circle cx="4" cy="3.9" r=".6"/><circle cx="8" cy="3.9" r=".6"/><circle cx="2" cy="6" r=".6"/><circle cx="6" cy="6" r=".6"/><circle cx="10" cy="6" r=".6"/><circle cx="4" cy="8.1" r=".6"/><circle cx="8" cy="8.1" r=".6"/></g></svg></span><span class="lang-code">EN</span><svg class="lang-chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <ul class="lang-menu">
+          <li><a href="/clientes/myelo" hreflang="pt-BR" lang="pt-BR"><span class="lang-flag"><svg viewBox="0 0 28 20" aria-hidden="true" focusable="false"><rect width="28" height="20" fill="#009C3B"/><path d="M14 2.6 25.4 10 14 17.4 2.6 10z" fill="#FFDF00"/><circle cx="14" cy="10" r="4.4" fill="#002776"/><path d="M9.8 9.2c2.9-.5 5.9.1 8.3 1.6" stroke="#fff" stroke-width=".9" fill="none"/></svg></span>Português</a></li>
+          <li><a href="/en/clients/myelo" hreflang="en" lang="en" aria-current="true"><span class="lang-flag"><svg viewBox="0 0 28 20" aria-hidden="true" focusable="false"><rect width="28" height="20" fill="#fff"/><path d="M0 0h28v1.54H0zm0 3.08h28v1.54H0zm0 3.08h28v1.54H0zm0 3.08h28v1.54H0zm0 3.08h28v1.54H0zm0 3.08h28v1.54H0zm0 3.08h28V20H0z" fill="#B22234"/><rect width="12" height="10.77" fill="#3C3B6E"/><g fill="#fff"><circle cx="2" cy="1.8" r=".6"/><circle cx="6" cy="1.8" r=".6"/><circle cx="10" cy="1.8" r=".6"/><circle cx="4" cy="3.9" r=".6"/><circle cx="8" cy="3.9" r=".6"/><circle cx="2" cy="6" r=".6"/><circle cx="6" cy="6" r=".6"/><circle cx="10" cy="6" r=".6"/><circle cx="4" cy="8.1" r=".6"/><circle cx="8" cy="8.1" r=".6"/></g></svg></span>English</a></li>
+          <li><a href="/es/clientes/myelo" hreflang="es" lang="es"><span class="lang-flag"><svg viewBox="0 0 28 20" aria-hidden="true" focusable="false"><rect width="28" height="20" fill="#AA151B"/><rect y="5" width="28" height="10" fill="#F1BF00"/></svg></span>Español</a></li>
+        </ul>
+      </details>
+      <a href="/en#contato" class="btn btn-accent nav-cta-desktop">Contact →</a>
+      <button class="nav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu-mobile">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="nav-mobile-menu" id="menu-mobile" aria-label="Navigation menu" hidden>
+    <a href="/en#sobre">About</a>
+    <a href="/en/transformation">Before & after</a>
+    <a href="/en/services">Services</a>
+    <a href="/en#processo">Process</a>
+    <a href="/en#clientes">Clients</a>
+    <a href="https://agenciabyte.com/blog/" class="ul-link blog-link">Blog</a>
+    <a href="/en#contato" class="nav-mobile-cta">Contact →</a>
+  </nav>
+</header>
+<script>
+  (function(){
+    var b = document.querySelector('.nav-burger'), m = document.getElementById('menu-mobile');
+    b.addEventListener('click', function(){
+      var open = m.hidden;
+      m.hidden = !open;
+      b.setAttribute('aria-expanded', String(open));
+      b.setAttribute('aria-label', open ? "Close menu" : "Open menu");
+    });
+    // Fecha o seletor de idioma ao clicar fora ou apertar Esc.
+    var d = document.querySelector('.lang-switch');
+    document.addEventListener('pointerdown', function(e){ if (d.open && !d.contains(e.target)) d.open = false; });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && d.open){ d.open = false; d.querySelector('summary').focus(); } });
+  })();
+</script>
+<main id="conteudo">
+  <section class="page-hero">
+    <div class="grid-bg"></div>
+    <div class="wrap">
+      <nav class="crumbs mono" aria-label="You are here">
+        <ol>
+          <li><a href="/en">Home</a></li>
+          <li><a href="/en#clientes">Clients</a></li>
+          <li aria-current="page">Myelo Pet</li>
+        </ol>
+      </nav>
+      <div class="eyebrow"><span class="dot" style="--dot-color:#3B82F6"></span>Client case</div>
+      <h1 class="display">Myelo Pet: a lost pet one tap away from its owner</h1>
+      <p class="lead muted">A battery-free tag on the collar, with NFC and a QR Code. Whoever finds the pet taps their phone, the profile opens in the browser with no app, and the owner is one tap away on WhatsApp or by phone.</p>
+
+
+    </div>
+  </section>
+
+  <section class="page-section">
+    <div class="wrap two-col">
+      <div>
+        <div class="eyebrow"><span class="dot" style="--dot-color:#10B981"></span>The case in questions</div>
+        <h2 class="display">A tag on the collar. A system behind it.</h2>
+        <p class="muted case-visit"><a href="https://myelo.com.br/" target="_blank" rel="noopener noreferrer" class="ul-link">Website of Myelo Pet →</a></p>
+      </div>
+      <div class="case-qa">
+        <div>
+          <h3>Who is Myelo Pet?</h3>
+          <p class="muted">Myelo Pet is a pet identification brand: a physical tag attached to the collar of dogs and cats, with an NFC chip and a QR Code. The product is sold on Mercado Livre, Magalu, Amazon and Shopee. It is an Agência Byte client.</p>
+        </div>
+        <div>
+          <h3>What problem does the system solve?</h3>
+          <p class="muted">When a pet gets lost, whoever finds it rarely has a way to reach the owner. With the tag, they just tap their phone (NFC) or point the camera at the QR Code: the pet's profile opens right in the browser, with a photo, care notes and buttons to call the owner. The tag has no battery; the chip is powered by the phone during the scan.</p>
+        </div>
+        <div>
+          <h3>How does the owner activate the tag and register the pet?</h3>
+          <p class="muted">The owner signs in with the ID and secret code that come in the package and registers the name, breed and size, care notes such as allergies and temperament, a photo and two contact numbers, with WhatsApp confirmation. Only someone holding the package can link the tag, and everything can be edited later in the dashboard without replacing the tag.</p>
+        </div>
+        <div>
+          <h3>What happens when someone finds the pet?</h3>
+          <p class="muted">They see the public profile and reach the owner in one tap. WhatsApp opens with a ready-made message containing the pet's name and the tag code. Location is only shared if the visitor allows it, and there is no continuous tracking.</p>
+        </div>
+        <div>
+          <h3>How does Myelo Pet manage the tags?</h3>
+          <p class="muted">An admin dashboard tracks sales and activations, searches tags and lets the team block a tag: the profile goes offline immediately. The admin imports code batches and generates new batches of 1,000 tags, with the file ready for printing and writing the NFC and QR Code.</p>
+        </div>
+        <div>
+          <h3>How is the owner's data protected?</h3>
+          <p class="muted">The public profile shows only what is needed to get in touch. The activation code never travels in the URL and is stored as a hash, photos sit in private storage, and every edit is checked on the server so only the owner can change their pet.</p>
+        </div>
+        <div>
+          <h3>Why does custom software matter for this product?</h3>
+          <p class="muted">The tag is only worth something if the profile opens fast, on any phone, at the moment someone finds the animal. A dedicated system covers the whole journey, from purchase to activation, from the public profile to batch management, and runs on Cloudflare's edge, close to whoever is scanning.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-section page-section-alt">
+    <div class="wrap">
+      <div class="stack">
+        <div class="mono muted">// stack and practices</div>
+        <ul>
+          <li class="chip">Cloudflare Workers</li>
+          <li class="chip">D1</li>
+          <li class="chip">R2</li>
+          <li class="chip">TypeScript</li>
+          <li class="chip">Clerk</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-section">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow"><span class="dot" style="--dot-color:#8B5CF6"></span>See also</div>
+        <h2 class="display">Related services</h2>
+      </div>
+      <div class="related-grid">
+        <a class="card related-card" href="/en/services/custom-software-development">
+          <span class="mono muted">// 01</span>
+          <h3>Custom Software Development</h3>
+          <p class="muted">Custom web systems, portals, APIs and internal dashboards built for your operation. Next.js, TypeScript and PostgreSQL, with ongoing support.</p>
+          <span class="related-more mono">View service →</span>
+        </a>
+        <a class="card related-card" href="/en/services/systems-integration">
+          <span class="mono muted">// 03</span>
+          <h3>Systems Integration</h3>
+          <p class="muted">We integrate ERP, CRM, e-commerce and APIs to sync data across systems and put an end to manual data entry and record errors.</p>
+          <span class="related-more mono">View service →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+  <section class="section-dark cta-band">
+    <div class="wrap">
+      <h2 class="display">Want something similar for your operation?</h2>
+      <p>You explain the problem. We build the solution. A straight answer, no generic proposal.</p>
+      <div class="cta-actions">
+        <a href="/en#contato" class="btn btn-accent">Start a project →</a>
+        <a href="https://wa.me/5542984224363" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="section-dark site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="brand">Agência Byte</div>
+        <p class="muted footer-tagline">Code that works. Systems that grow. Engineering for companies in a hurry.</p>
+      </div>
+      <div>
+          <div class="mono footer-title">Services</div>
+          <ul class="footer-list">
+            <li><a href="/en/services/custom-software-development" class="ul-link">Development</a></li>
+            <li><a href="/en/services/ai-automation" class="ul-link">AI Automation</a></li>
+            <li><a href="/en/services/systems-integration" class="ul-link">Integrations</a></li>
+            <li><a href="/en/services/data-and-power-bi" class="ul-link">Data & Power BI</a></li>
+          </ul>
+        </div>
+      <div>
+          <div class="mono footer-title">Company</div>
+          <ul class="footer-list">
+            <li><a href="/en#sobre" class="ul-link">About</a></li>
+            <li><a href="/en#processo" class="ul-link">Process</a></li>
+            <li><a href="/en/transformation" class="ul-link">Before and after</a></li>
+            <li><a href="/en/automation-calculator" class="ul-link">Calculator</a></li>
+            <li><a href="/en/use-cases" class="ul-link">Use cases</a></li>
+            <li><a href="https://agenciabyte.com/blog/" class="ul-link">Blog</a></li>
+          </ul>
+        </div>
+      <div>
+        <div class="mono footer-title">Contact</div>
+        <ul class="footer-list">
+          <li><a href="mailto:hello@agenciabyte.com" class="ul-link">hello@agenciabyte.com</a></li>
+          <li><a href="https://wa.me/5542984224363" target="_blank" rel="noopener noreferrer" class="ul-link">+55 42 98422-4363</a></li>
+          <li><a href="https://www.instagram.com/agenciabyte.ia" target="_blank" rel="noopener noreferrer" class="ul-link">Instagram</a></li>
+          <li><a href="https://www.linkedin.com/company/byte-agencia" target="_blank" rel="noopener noreferrer" class="ul-link">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="muted mono">© 2026 Agência Byte · all rights reserved</div>
+      <div class="muted mono footer-legal">Founded in 2026 · CNPJ 61.592.175/0001-20 · Ponta Grossa - PR, Brazil</div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

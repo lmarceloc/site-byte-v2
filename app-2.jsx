@@ -67,6 +67,7 @@ const CLIENT_LOGOS = [
   { name: 'StarTrade',    url: 'https://startrade.com.br/' },
   { name: 'CargOn', url: 'https://cargon.com.br/', caseSlug: 'cargon' },
   { name: 'Malisky Posto de Molas', caseSlug: 'malisky' },
+  { name: 'Myelo Pet', url: 'https://myelo.com.br/', caseSlug: 'myelo' },
 ];
 
 
