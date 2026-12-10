@@ -39,6 +39,7 @@ export const ROUTES = {
   "case:cargon": { pt: "/clientes/cargon", en: "/en/clients/cargon", es: "/es/clientes/cargon" },
   "case:divina-argila": { pt: "/clientes/divina-argila", en: "/en/clients/divina-argila", es: "/es/clientes/divina-argila" },
   "case:malisky": { pt: "/clientes/malisky", en: "/en/clients/malisky", es: "/es/clientes/malisky" },
+  "case:myelo": { pt: "/clientes/myelo", en: "/en/clients/myelo", es: "/es/clientes/myelo" },
   // Post pilar no blog do site: só em português (ver i18n/blog-ia-pme.mjs).
   "blog:ia-pme": { pt: "/blog/automacao-com-ia-para-pme" },
   // Power BI para distribuidoras e transportadoras: só em português (ver i18n/powerbi-logistica.mjs).

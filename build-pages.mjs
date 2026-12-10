@@ -80,7 +80,7 @@ const EMAIL = "hello@agenciabyte.com";
 const INSTAGRAM = "https://www.instagram.com/agenciabyte.ia";
 const LINKEDIN = "https://www.linkedin.com/company/byte-agencia";
 // Clientes citados na home (mesma lista de CLIENT_LOGOS em app-2.jsx).
-const CASE_SLUGS = ["divina-argila", "cargon", "malisky"]; // casos de clientes com página própria (/clientes/<slug>)
+const CASE_SLUGS = ["divina-argila", "cargon", "malisky", "myelo"]; // casos de clientes com página própria (/clientes/<slug>)
 // Serviço → caso relacionado; mostra o depoimento quando houver, ou o resumo.
 const SERVICE_CASE = { "desenvolvimento-de-software": "malisky", "integracao-de-sistemas": "divina-argila", "dados-e-power-bi": "cargon" };
 const CLIENTS = [
@@ -92,6 +92,7 @@ const CLIENTS = [
   ["StarTrade", "https://startrade.com.br/"],
   ["CargOn", "https://cargon.com.br/"],
   ["Malisky Posto de Molas", null],
+  ["Myelo Pet", "https://myelo.com.br/"],
 ];
 
 /* ------------------------------------------------------------------ */
