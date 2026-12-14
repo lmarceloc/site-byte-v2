@@ -82,7 +82,7 @@ const LINKEDIN = "https://www.linkedin.com/company/byte-agencia";
 // Clientes citados na home (mesma lista de CLIENT_LOGOS em app-2.jsx).
 const CASE_SLUGS = ["divina-argila", "cargon", "malisky", "myelo"]; // casos de clientes com página própria (/clientes/<slug>)
 // Serviço → caso relacionado; mostra o depoimento quando houver, ou o resumo.
-const SERVICE_CASE = { "desenvolvimento-de-software": "malisky", "integracao-de-sistemas": "divina-argila", "dados-e-power-bi": "cargon" };
+const SERVICE_CASE = { "desenvolvimento-de-software": ["malisky", "myelo"], "integracao-de-sistemas": ["divina-argila"], "dados-e-power-bi": ["cargon"] };
 const CLIENTS = [
   ["Divina Argila", "https://divinaargila.com.br/"],
   ["Bouwman", "https://bouwman.com.br/"],
@@ -700,7 +700,6 @@ ${h.faq.map((f) => `      <h3>${f.q}</h3>
 function servicePage(lang, s) {
   const p = PAGES[lang];
   const key = `svc:${s.slug}`;
-  const clientCase = p.cases[SERVICE_CASE[s.slug]];
   const trail = [[route("home", lang), p.ui.crumbHome], [route("services", lang), p.ui.nav.services], [s.path, s.name]];
   const jsonld = {
     "@context": "https://schema.org",
@@ -786,15 +785,18 @@ function servicePage(lang, s) {
       </ol>
     </div>
   </section>
-  ` : ""}${SERVICE_CASE[s.slug] ? `<section class="page-section">
+  ` : ""}${(SERVICE_CASE[s.slug] || []).map((slug) => {
+    const clientCase = p.cases[slug];
+    return `<section class="page-section">
     <div class="wrap">
       <div class="eyebrow"><span class="dot" style="--dot-color:#3B82F6"></span>${clientCase.quote ? p.caseUi.quoteEyebrow : p.caseUi.eyebrow}</div>
-      ${clientCase.quote ? caseQuote(lang, SERVICE_CASE[s.slug], { link: true }) : `<h2 class="display">${clientCase.h1}</h2>
-      <p class="muted bling-intro">${clientCase.summary}</p>
-      <p class="case-visit"><a href="${route(`case:${SERVICE_CASE[s.slug]}`, lang)}" class="ul-link">${p.caseUi.read}: ${clientCase.name}</a></p>`}
+      ${clientCase.quote ? caseQuote(lang, slug, { link: true }) : `<h2 class="display">${clientCase.h1}</h2>
+      <p class="muted bling-intro">${clientCase.summary}</p>`}
+      <p class="case-visit"><a href="${route(`case:${slug}`, lang)}" class="ul-link">${p.caseUi.read}: ${clientCase.name}</a></p>
     </div>
   </section>
-  ` : ""}${s.slug === "automacao-com-ia" && lang === "pt" ? `<section class="page-section">
+  `;
+  }).join("")}${s.slug === "automacao-com-ia" && lang === "pt" ? `<section class="page-section">
     <div class="wrap">
       <a class="card related-card pbi-promo" href="${route("blog:ia-pme", lang)}">
         <span class="mono muted">// Guia</span>
