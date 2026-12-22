@@ -166,9 +166,23 @@ section{ padding: 110px 0; position: relative; }
   .fragment-step,.benefit-step{ font-size:13px; }
 }
 
+/* Pisca-pisca de Natal: acompanha o início da página ao rolar. */
+body::before{
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 24px;
+  z-index: 1;
+  pointer-events: none;
+  background: url("/img/pisca-pisca.svg") repeat-x center top;
+}
+@media (prefers-reduced-motion: no-preference){
+  body::before{ background-image: url("/img/pisca-pisca.svg#animado"); }
+}
+
 /* ----- nav: pill floating style ----- */
 .nav{
-  position: fixed; top: 16px; left: 0; right: 0;
+  position: fixed; top: 26px; left: 0; right: 0;
   z-index: 50;
   /* remove sticky/border-bottom background — pill handles visuals */
 }

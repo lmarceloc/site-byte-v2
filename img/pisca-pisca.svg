@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="animado" width="352" height="24" viewBox="0 0 352 24">
+  <style>
+    .red   { color: oklch(66% .23 24); }
+    .gold  { color: oklch(80% .18 78); }
+    .green { color: oklch(75% .2 142); }
+    .blue  { color: oklch(63% .21 256); }
+    :target use { animation: blink 1.2s step-end infinite; }
+    :target use:nth-of-type(odd) { animation-delay: -.6s; }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: .16; }
+    }
+  </style>
+  <defs>
+    <filter id="glow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="2.2"/>
+    </filter>
+    <g id="bulb" fill="currentColor">
+      <circle cy="5" r="4.2" opacity=".55" filter="url(#glow)"/>
+      <rect x="-1.7" y="-.4" width="3.4" height="3.5" rx=".6" fill="oklch(42% .04 260)"/>
+      <ellipse cy="5.5" rx="2.8" ry="3.6"/>
+      <ellipse cx="-.7" cy="5.3" rx=".95" ry="1.8" fill="oklch(99% .01 90)" opacity=".88"/>
+    </g>
+  </defs>
+  <path d="M0 1q44 15 88 0 44 15 88 0 44 15 88 0 44 15 88 0"
+        fill="none" stroke="oklch(43% .04 260)" stroke-width="1.1"/>
+  <use href="#bulb" class="red"   transform="translate(22 6.6) rotate(-10)"/>
+  <use href="#bulb" class="gold"  transform="translate(44 8.5)"/>
+  <use href="#bulb" class="green" transform="translate(66 6.6) rotate(10)"/>
+  <use href="#bulb" class="blue"  transform="translate(110 6.6) rotate(-10)"/>
+  <use href="#bulb" class="red"   transform="translate(132 8.5)"/>
+  <use href="#bulb" class="gold"  transform="translate(154 6.6) rotate(10)"/>
+  <use href="#bulb" class="green" transform="translate(198 6.6) rotate(-10)"/>
+  <use href="#bulb" class="blue"  transform="translate(220 8.5)"/>
+  <use href="#bulb" class="red"   transform="translate(242 6.6) rotate(10)"/>
+  <use href="#bulb" class="gold"  transform="translate(286 6.6) rotate(-10)"/>
+  <use href="#bulb" class="green" transform="translate(308 8.5)"/>
+  <use href="#bulb" class="blue"  transform="translate(330 6.6) rotate(10)"/>
+</svg>
