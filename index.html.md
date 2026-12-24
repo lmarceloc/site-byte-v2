@@ -14,7 +14,7 @@ A Agência Byte é uma agência brasileira de tecnologia que desenvolve software
 
 ## Guias e ferramentas
 - [Integração Bling com marketplaces](https://agenciabyte.com/servicos/integracao-bling-marketplaces): o que o Bling faz sozinho e quando vale integrar via API ([Mercado Livre](https://agenciabyte.com/servicos/integracao-bling-marketplaces/integracao-bling-mercado-livre), [TikTok Shop](https://agenciabyte.com/servicos/integracao-bling-marketplaces/integracao-bling-tiktok-shop), [Shopee](https://agenciabyte.com/servicos/integracao-bling-marketplaces/integracao-bling-shopee)).
-- [Power BI para distribuidoras e transportadoras](https://agenciabyte.com/servicos/power-bi-para-distribuidoras-e-transportadoras): os indicadores que mudam a operação, de onde vêm os dados e prazo.
+- [Power BI para logística](https://agenciabyte.com/servicos/power-bi-para-logistica): os indicadores que mudam a operação, de onde vêm os dados e prazo.
 - [Calculadora de automação](https://agenciabyte.com/calculadora): quanto o trabalho manual custa hoje e quanto dá para automatizar.
 - [Casos de uso de IA](https://agenciabyte.com/casos-de-uso): atendimento no WhatsApp, leitura de documentos, triagem, rotinas administrativas e relatórios.
 - [Automação com IA para PME](https://agenciabyte.com/blog/automacao-com-ia-para-pme): os processos que se pagam primeiro, os que não valem e um checklist de prontidão.

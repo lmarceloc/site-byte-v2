@@ -61,7 +61,7 @@ A bandeira no topo troca o idioma e leva para a mesma página no outro idioma.
 | `i18n/pages.mjs` | Textos das páginas estáticas e metadados da home |
 | `i18n/use-cases.mjs` | Textos dos casos de uso de IA (`/casos-de-uso`) e ordem dos cards |
 | `i18n/bling.mjs` | Integração Bling com marketplaces (`/servicos/integracao-bling-marketplaces` + Mercado Livre, TikTok Shop e Shopee). Só em português |
-| `i18n/powerbi-logistica.mjs` | Power BI para distribuidoras e transportadoras (`/servicos/power-bi-para-distribuidoras-e-transportadoras`). Só em português |
+| `i18n/powerbi-logistica.mjs` | Power BI para logística: transportadora, distribuidora, indústria e operador logístico (`/servicos/power-bi-para-logistica`; a URL antiga `/servicos/power-bi-para-distribuidoras-e-transportadoras` tem 301 em `_redirects`). Só em português |
 | `i18n/blog-ia-pme.mjs` | Post pilar `/blog/automacao-com-ia-para-pme` com checklist de prontidão (script `checklist.js`). Só em português. /blog é servido pelo Worker blog-proxy (rota agenciabyte.com/blog*), que repassa para o WordPress em wp-origin.agenciabyte.com; o site não deve ter nada em /blog |
 | `i18n/calculator.mjs` | Calculadora (`/calculadora`): textos e premissas por gargalo (sem preço de projeto). O script da página é `calc.js` |
 | `i18n/llms.mjs` | Texto fixo do `llms.txt` e do `index.html.md`. A lista de páginas dos dois é gerada pelo `build-pages.mjs`; não edite `llms.txt` nem `index.html.md` à mão |
