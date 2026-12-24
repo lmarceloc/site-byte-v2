@@ -808,7 +808,7 @@ function servicePage(lang, s) {
   </section>
   ` : ""}${s.slug === "dados-e-power-bi" && lang === "pt" ? `<section class="page-section">
     <div class="wrap">
-      <a class="card related-card pbi-promo" href="${route("pbi-logistica", "blog:ia-pme", lang)}">
+      <a class="card related-card pbi-promo" href="${route("pbi-logistica", lang)}">
         <span class="mono muted">// Guia por setor</span>
         <h2>${PBI.h1}</h2>
         <p class="muted">${PBI.lead}</p>
@@ -881,7 +881,7 @@ function casePage(lang, slug) {
 ${c.stats?.length ? `      <div class="case-stats" aria-label="${ui.statsEyebrow}">
         ${c.stats.map(([n, l]) => `<div class="card case-stat"><div class="display case-num">${n}</div><p class="muted">${l}</p></div>`).join("\n        ")}
       </div>` : ""}
-${c.quote ? `      ${caseQuote(lang, slug)}` : ""}${slug === "cargon" && lang === "pt" ? `\n      <p class="case-visit"><a href="${route("pbi-logistica", lang)}" class="ul-link">Guia: Power BI para distribuidoras e transportadoras →</a></p>` : ""}${slug === "divina-argila" && lang === "pt" ? `
+${c.quote ? `      ${caseQuote(lang, slug)}` : ""}${slug === "cargon" && lang === "pt" ? `\n      <p class="case-visit"><a href="${route("pbi-logistica", lang)}" class="ul-link">Guia: Power BI para logística →</a></p>` : ""}${slug === "divina-argila" && lang === "pt" ? `
       <p class="case-visit"><a href="${route("bling", lang)}" class="ul-link">Guia: integração Bling com Mercado Livre e TikTok Shop →</a></p>` : ""}
     </div>
   </section>

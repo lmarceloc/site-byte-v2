@@ -2,3 +2,5 @@
 /sobre     /#sobre    301
 /processo  /#processo 301
 /stack     /servicos  301
+/servicos/power-bi-para-distribuidoras-e-transportadoras   /servicos/power-bi-para-logistica  301
+/servicos/power-bi-para-distribuidoras-e-transportadoras/  /servicos/power-bi-para-logistica  301

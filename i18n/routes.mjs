@@ -42,8 +42,9 @@ export const ROUTES = {
   "case:myelo": { pt: "/clientes/myelo", en: "/en/clients/myelo", es: "/es/clientes/myelo" },
   // Post pilar no blog do site: só em português (ver i18n/blog-ia-pme.mjs).
   "blog:ia-pme": { pt: "/blog/automacao-com-ia-para-pme" },
-  // Power BI para distribuidoras e transportadoras: só em português (ver i18n/powerbi-logistica.mjs).
-  "pbi-logistica": { pt: "/servicos/power-bi-para-distribuidoras-e-transportadoras" },
+  // Power BI para logística: só em português (ver i18n/powerbi-logistica.mjs).
+  // URL antiga /servicos/power-bi-para-distribuidoras-e-transportadoras → 301 em _redirects.
+  "pbi-logistica": { pt: "/servicos/power-bi-para-logistica" },
   // Página de região: só em português (ver i18n/regioes.mjs).
   "regiao:ponta-grossa": { pt: "/software-sob-medida-ponta-grossa" },
   // Integração Bling com marketplaces: só em português (ver i18n/bling.mjs).
