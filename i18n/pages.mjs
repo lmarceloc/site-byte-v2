@@ -27,7 +27,7 @@ const pt = {
     },
     process: { eyebrow: "Como trabalhamos", title: "5 etapas, do diagnóstico ao suporte." },
     faq: { eyebrow: "Perguntas frequentes", title: "Dúvidas comuns." },
-    cta: { text: "Você explica o problema. A gente constrói a solução. Resposta direta, sem proposta genérica.", start: "Começar um projeto →", whatsapp: "Falar no WhatsApp" },
+    cta: { text: "Você explica o problema. A gente constrói a solução. Resposta direta, sem proposta genérica.", start: "Começar um projeto →", schedule: "Agendar 30 min", whatsapp: "Falar no WhatsApp" },
     related: { eyebrow: "Veja também", title: "Serviços relacionados", more: "Ver serviço →" },
     service: {
       eyebrow: "Serviço",
@@ -416,7 +416,7 @@ const en = {
     },
     process: { eyebrow: "How we work", title: "5 steps, from diagnosis to support." },
     faq: { eyebrow: "Frequently asked questions", title: "Common questions." },
-    cta: { text: "You explain the problem. We build the solution. A straight answer, no generic proposal.", start: "Start a project →", whatsapp: "Chat on WhatsApp" },
+    cta: { text: "You explain the problem. We build the solution. A straight answer, no generic proposal.", start: "Start a project →", schedule: "Book a 30-min call", whatsapp: "Chat on WhatsApp" },
     related: { eyebrow: "See also", title: "Related services", more: "View service →" },
     service: {
       eyebrow: "Service",
@@ -795,7 +795,7 @@ const es = {
     },
     process: { eyebrow: "Cómo trabajamos", title: "5 etapas, del diagnóstico al soporte." },
     faq: { eyebrow: "Preguntas frecuentes", title: "Dudas comunes." },
-    cta: { text: "Tú explicas el problema. Nosotros creamos la solución. Respuesta directa, sin propuestas genéricas.", start: "Empezar un proyecto →", whatsapp: "Hablar por WhatsApp" },
+    cta: { text: "Tú explicas el problema. Nosotros creamos la solución. Respuesta directa, sin propuestas genéricas.", start: "Empezar un proyecto →", schedule: "Agendar 30 min", whatsapp: "Hablar por WhatsApp" },
     related: { eyebrow: "Ver también", title: "Servicios relacionados", more: "Ver servicio →" },
     service: {
       eyebrow: "Servicio",

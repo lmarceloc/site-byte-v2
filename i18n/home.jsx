@@ -109,7 +109,7 @@ const pt = {
     brief: "// BRIEF RÁPIDO",
     name: "Seu nome", namePh: "Maria da Silva",
     email: "E-mail", emailPh: "maria@empresa.com",
-    whatsapp: "WhatsApp", whatsappPh: "+55 (11) 99999-9999",
+    whatsapp: "WhatsApp", whatsappPh: "+55 (11) 99999-9999", schedule: "Agendar conversa de 30 min →",
     budget: "Orçamento estimado (R$ mil)",
     problem: "O problema que você quer resolver",
     problemPh: "Ex.: nosso onboarding leva 4h por cliente, queremos automatizar com IA…",
@@ -119,7 +119,7 @@ const pt = {
   },
   footer: {
     tagline: "Código que funciona. Sistemas que crescem. Engenharia para empresas com pressa.",
-    services: "Serviços", company: "Empresa", contact: "Contato",
+    services: "Serviços", company: "Empresa", contact: "Contato", schedule: "Agendar 30 min",
     svc: {
       "desenvolvimento-de-software": "Desenvolvimento",
       "automacao-com-ia": "Automação IA",
@@ -236,7 +236,7 @@ const en = {
     brief: "// QUICK BRIEF",
     name: "Your name", namePh: "Jane Smith",
     email: "Email", emailPh: "jane@company.com",
-    whatsapp: "WhatsApp", whatsappPh: "+1 (555) 123-4567",
+    whatsapp: "WhatsApp", whatsappPh: "+1 (555) 123-4567", schedule: "Book a 30-min call →",
     budget: "Estimated budget (thousand BRL)",
     problem: "The problem you want to solve",
     problemPh: "E.g.: our onboarding takes 4h per client and we want to automate it with AI…",
@@ -246,7 +246,7 @@ const en = {
   },
   footer: {
     tagline: "Code that works. Systems that grow. Engineering for companies in a hurry.",
-    services: "Services", company: "Company", contact: "Contact",
+    services: "Services", company: "Company", contact: "Contact", schedule: "Book 30 min",
     svc: {
       "desenvolvimento-de-software": "Development",
       "automacao-com-ia": "AI Automation",
@@ -363,7 +363,7 @@ const es = {
     brief: "// BRIEF RÁPIDO",
     name: "Tu nombre", namePh: "María García",
     email: "Correo electrónico", emailPh: "maria@empresa.com",
-    whatsapp: "WhatsApp", whatsappPh: "+34 612 345 678",
+    whatsapp: "WhatsApp", whatsappPh: "+34 612 345 678", schedule: "Agendar llamada de 30 min →",
     budget: "Presupuesto estimado (miles de R$)",
     problem: "El problema que quieres resolver",
     problemPh: "Ej.: nuestro onboarding tarda 4 h por cliente y queremos automatizarlo con IA…",
@@ -373,7 +373,7 @@ const es = {
   },
   footer: {
     tagline: "Código que funciona. Sistemas que crecen. Ingeniería para empresas con prisa.",
-    services: "Servicios", company: "Empresa", contact: "Contacto",
+    services: "Servicios", company: "Empresa", contact: "Contacto", schedule: "Agendar 30 min",
     svc: {
       "desenvolvimento-de-software": "Desarrollo",
       "automacao-com-ia": "Automatización IA",

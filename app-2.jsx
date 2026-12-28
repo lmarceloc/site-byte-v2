@@ -156,6 +156,7 @@ function Contact(){
             <div style={{marginTop:36, display:'grid', gap:14}}>
               <a href="mailto:hello@agenciabyte.com" className="ul-link mono" style={{fontSize:18, textDecoration:'none'}}>hello@agenciabyte.com</a>
               <a href="https://wa.me/5542984224363" target="_blank" rel="noopener noreferrer" className="ul-link mono" style={{fontSize:18, textDecoration:'none'}}>+55 (42) 98422-4363</a>
+              <a href="https://calendly.com/hello-agenciabyte/30min" target="_blank" rel="noopener noreferrer" className="btn btn-accent" style={{justifySelf:'start', marginTop:8}}>{T.contact.schedule}</a>
             </div>
           </div>
 
@@ -279,6 +280,7 @@ function Footer(){
             <ul style={{listStyle:'none', padding:0, margin:'14px 0 0', display:'grid', gap:10}}>
               <li style={{fontSize:14}}><a href="mailto:hello@agenciabyte.com" className="ul-link" style={{textDecoration:'none', opacity:.85}}>hello@agenciabyte.com</a></li>
               <li style={{fontSize:14}}><a href="https://wa.me/5542984224363" target="_blank" rel="noopener noreferrer" className="ul-link" style={{textDecoration:'none', opacity:.85}}>+55 42 98422-4363</a></li>
+              <li style={{fontSize:14}}><a href="https://calendly.com/hello-agenciabyte/30min" target="_blank" rel="noopener noreferrer" className="ul-link" style={{textDecoration:'none', opacity:.85}}>{T.footer.schedule}</a></li>
             </ul>
             <div style={{display:'flex', gap:8, marginTop:16}}>
               <SocialLink href="https://www.instagram.com/agenciabyte.ia" label="Instagram">

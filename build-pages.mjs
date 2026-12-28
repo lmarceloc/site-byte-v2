@@ -76,6 +76,7 @@ function renderHome(lang) {
 const BRAND = "Agência Byte";
 const OG_IMAGE = `${SITE}/img/og-image.png?v=2`;
 const WHATSAPP = "https://wa.me/5542984224363";
+const CALENDLY = "https://calendly.com/hello-agenciabyte/30min";
 const EMAIL = "hello@agenciabyte.com";
 const INSTAGRAM = "https://www.instagram.com/agenciabyte.ia";
 const LINKEDIN = "https://www.linkedin.com/company/byte-agencia";
@@ -449,6 +450,7 @@ function ctaButtons(lang) {
   const home = route("home", lang);
   return `<div class="cta-actions">
         <a href="${home === "/" ? "/" : home}#contato" class="btn btn-accent">${u.cta.start}</a>
+        <a href="${CALENDLY}" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">${u.cta.schedule}</a>
         <a href="${WHATSAPP}" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">${u.cta.whatsapp}</a>
       </div>`;
 }
