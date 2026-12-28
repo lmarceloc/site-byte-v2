@@ -23,8 +23,8 @@ export const CALC_CONFIG = {
 export const CALC = {
   pt: {
     nav: "Calculadora",
-    title: "Calculadora de automação: o custo do trabalho manual | Agência Byte",
-    description: "Calcule quanto o trabalho manual custa hoje para a sua empresa, quanto dá para automatizar e o que isso libera de capacidade. Conta aberta, premissas à vista.",
+    title: "Calculadora grátis: quanto o trabalho manual custa por mês",
+    description: "Informe pessoas, horas e retrabalho e veja em 1 minuto quanto a empresa gasta com tarefa manual e quanto dá para recuperar automatizando. Sem cadastro.",
     eyebrow: "Calculadora de automação",
     h1: "Quanto o trabalho manual custa hoje, e quanto dá pra tirar dele?",
     lead: "Coloque os números da sua operação. A conta aparece aberta, com as premissas à vista.",

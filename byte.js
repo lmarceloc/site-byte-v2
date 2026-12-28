@@ -1,9 +1,25 @@
-// Aviso de cookies e eventos globais do site (PostHog).
+// Aviso de cookies e eventos globais do site (PostHog; os de contato também no GA4).
 // Carregado em todas as páginas pelo <head> (build-pages.mjs). Se o PostHog não
-// estiver ativo (fora do domínio de produção), nada aqui envia dados.
+// estiver ativo (fora do domínio de produção), o PostHog não recebe nada; o GA4 segue o gtag da página.
 (function () {
   var ph = function () { return window.posthog && typeof window.posthog.capture === "function" ? window.posthog : null; };
-  var capture = function (name, props) { var p = ph(); if (p) p.capture(name, props || {}); };
+  // Eventos de contato que também vão para o GA4 (nomes do GA4 à direita).
+  // Marcar generate_lead, whatsapp_click e calendly_click como "evento principal" no GA4.
+  var GA4 = {
+    contact_form_submitted: "generate_lead",
+    whatsapp_clicked: "whatsapp_click",
+    email_clicked: "email_click",
+    calendly_clicked: "calendly_click",
+  };
+  var capture = function (name, props) {
+    var p = ph(); if (p) p.capture(name, props || {});
+    if (GA4[name] && typeof window.gtag === "function") {
+      var g = { transport_type: "beacon", language: (document.documentElement.lang || "").slice(0, 2) };
+      if (props && props.location) g.cta_location = props.location;
+      if (props && props.label) g.cta_label = props.label;
+      window.gtag("event", GA4[name], g);
+    }
+  };
   window.byteTrack = capture; // usado por calc.js, checklist.js e pela home (React)
 
   /* ---------------- Aviso de cookies ---------------- */
@@ -70,6 +86,7 @@
     var href = a.getAttribute("href") || "";
     var props = { label: label(a), location: where(a), href: href.split("?")[0] };
     if (/wa\.me\//.test(href)) capture("whatsapp_clicked", props);
+    else if (/calendly\.com\//.test(href)) capture("calendly_clicked", props);
     else if (/^mailto:/.test(href)) capture("email_clicked", props);
     else if (/#contato$/.test(href)) capture("contact_cta_clicked", props);
     else if (a.closest(".lang-menu")) capture("language_switched", { to: a.getAttribute("lang"), from: document.documentElement.lang });
