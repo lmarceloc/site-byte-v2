@@ -41,7 +41,7 @@
       "border-radius:12px;padding:16px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;box-shadow:0 12px 32px rgba(11,16,32,.25);font:400 14px/1.5 var(--font-body,system-ui)}" +
       ".ck-banner p{margin:0;flex:1 1 280px}.ck-actions{display:flex;gap:8px}" +
       ".ck-banner button{border:0;border-radius:8px;padding:9px 14px;font:600 14px var(--font-body,system-ui);cursor:pointer}" +
-      ".ck-yes{background:var(--accent,#FF6A1A);color:var(--accent-ink,#1a0a00)}.ck-no{background:transparent;color:inherit;border:1px solid rgba(255,255,255,.25)!important}";
+      ".ck-yes{background:var(--accent,#FF6A1A);color:#fff}.ck-no{background:transparent;color:inherit;border:1px solid rgba(255,255,255,.25)!important}";
     document.head.appendChild(css);
     var box = document.createElement("div");
     box.className = "ck-banner";

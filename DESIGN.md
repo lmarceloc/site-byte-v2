@@ -126,7 +126,7 @@ One signal color, two surface registers, and a complete tonal system for text. E
 - **Live Signal Hover** (`#E85A0E`): Hover state for primary accent CTA buttons.
 - **Live Signal Text** (`#C2410C`): Accessible text-link variant of the orange signal on `#FAFAF7` light surfaces (4.95:1 WCAG AA contrast).
 - **Live Signal Soft** (`#FFE7D6`): The tint wash. Used for focus rings, budget-selector active state backgrounds, and hover backgrounds on accent-adjacent elements. Never used on text.
-- **Live Signal Ink** (`#1A0A00`): Near-black for text placed directly on the orange accent (e.g., the accent button label). Ensures AAA contrast on the signal color.
+- **Live Signal Ink** (`#1A0A00`): Near-black for text on the soft orange tint and small marks on the accent. Button labels on the accent use white.
 
 ### Neutral (Light register)
 
@@ -198,7 +198,7 @@ Three variants, each with a distinct purpose hierarchy.
 
 - **Shape:** Gently rounded (8px radius) — approachable but not soft, not sharp. Radius 8px in exact terms (`--radius-sm`).
 - **Primary (dark):** Background `#0B1020`, text `#FAFAF7`. 600 weight, 14px Elms Sans. Padding `10px 18px`. Hover: `translateY(-1px)`. Used for secondary CTAs after the accent has been established.
-- **Accent (orange):** Background `#FF6A1A`, text `#1A0A00`. Same shape and padding. This is the primary action button — "Começar um projeto", "Enviar". One per primary section.
+- **Accent (orange):** Background `#FF6A1A`, text `#FFFFFF` (owner decision, Dec 2026; about 2.9:1, below AA, so keep labels short and at 600 weight). Same shape and padding. This is the primary action button — "Começar um projeto", "Enviar". One per primary section.
 - **Ghost:** Background transparent, `1px solid rgba(11,16,32,0.18)` border, inherits text color. For secondary actions alongside an accent button ("Ver demo ao vivo").
 - **Hover / Focus:** `translateY(-1px)` on all variants. Focus: `outline: 2px solid var(--accent); outline-offset: 3px` — visible and high-contrast for AAA compliance.
 
