@@ -306,7 +306,7 @@ function Contact(){
                 <p className="muted" style={{marginTop:10, fontSize:15}}>{T.contact.receivedText}</p>
               </div>
             ) : (
-              <form action="https://submit-form.com/YVwqwQ14y" method="POST" onSubmit={onSubmit}>
+              <form action="https://submit-form.com/D5Mv66aSI" method="POST" onSubmit={onSubmit}>
                 <input type="hidden" name="_redirect" value={redirectUrl} />
                 <input type="hidden" name="language" value={LANG} />
                 <div className="mono" style={{fontSize:11, letterSpacing:'.08em', color:'var(--accent)'}}>{T.contact.brief}</div>
