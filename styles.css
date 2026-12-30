@@ -708,6 +708,29 @@ body[data-theme="dark"] .nav-mobile-menu a{ border-bottom-color: var(--dark-line
 @media (max-width:540px){ .contact-card{ padding:24px 16px; } }
 /* o widget "flexible" precisa de 300px: em celular de 360px ele avança 8px sobre a margem do cartão */
 @media (max-width:380px){ .human-check{ margin:0 -8px; } .budget-value{ font-size:15px; } }
+/* confirmação do envio */
+.contact-card form{ transition:opacity .35s ease, transform .35s ease; }
+.contact-card form.is-leaving{ opacity:0; transform:translateY(-8px); pointer-events:none; }
+.contact-card.is-sent{ display:grid; }
+.received{ align-self:center; justify-self:center; text-align:center; outline:none; }
+.received .display{ font-size:32px; animation:received-up .7s .75s var(--ease-soft) both; }
+.received p{ margin:12px 0 0; font-size:16px; animation:received-up .7s .9s var(--ease-soft) both; }
+.received{ --ease-soft:cubic-bezier(.22,1,.36,1); --ok:#1F9D6B; }
+.received-mark{ position:relative; width:88px; height:88px; margin:0 auto 28px; }
+.received-mark svg{ position:relative; display:block; width:100%; height:100%; fill:none; stroke:var(--ok); stroke-width:4; stroke-linecap:round; stroke-linejoin:round; }
+.received-mark circle{ fill:rgba(93,211,168,.16); stroke-width:3; stroke-dasharray:1; transform:rotate(-90deg); transform-origin:center; animation:received-draw .7s var(--ease-soft) both, received-fill .5s .3s ease both; }
+.received-mark path{ stroke-dasharray:1; animation:received-draw .45s .5s var(--ease-soft) both, received-show .01s .5s both; }
+.received-mark span{ position:absolute; inset:0; border-radius:50%; border:2px solid #5DD3A8; opacity:0; animation:received-wave 1.3s .65s ease-out forwards; }
+.received-mark span + span{ animation-delay:.85s; }
+@keyframes received-draw{ from{ stroke-dashoffset:1 } to{ stroke-dashoffset:0 } }
+@keyframes received-fill{ from{ fill-opacity:0 } to{ fill-opacity:1 } }
+@keyframes received-show{ from{ opacity:0 } to{ opacity:1 } }
+@keyframes received-wave{ from{ opacity:.7; transform:scale(1) } to{ opacity:0; transform:scale(1.9) } }
+@keyframes received-up{ from{ opacity:0; transform:translateY(14px) } to{ opacity:1; transform:none } }
+@media (prefers-reduced-motion: reduce){
+  .contact-card form{ transition:none; }
+  .received .display, .received p, .received-mark circle, .received-mark path, .received-mark span{ animation:none; }
+}
 @media (prefers-reduced-motion: reduce){
   .budget-value, .budget.is-empty .budget-knob{ animation:none; }
   .budget-knob, .budget-fill{ transition:none; }

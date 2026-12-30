@@ -247,13 +247,40 @@ function HumanCheck({ onToken, onFail, resetRef }){
   return <div ref={box} className="human-check" />;
 }
 
+// Confirmação do envio: o círculo se desenha, o ✓ entra e uma onda verde se abre uma vez.
+function Received(){
+  const box = useRef2(null);
+  useEffect2(() => {
+    const el = box.current;
+    el.focus({ preventScroll: true, focusVisible: false }); // o formulário saiu da tela: leva o leitor de tela para cá
+    const { top, bottom } = el.getBoundingClientRect();
+    if (top < 90 || bottom > window.innerHeight) {
+      const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      el.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
+    }
+  }, []);
+  return (
+    <div ref={box} role="status" tabIndex={-1} className="received">
+      <div className="received-mark" aria-hidden="true">
+        <span /><span />
+        <svg viewBox="0 0 88 88"><circle cx="44" cy="44" r="40" pathLength="1" /><path d="M28 45.5l11 11 21-23" pathLength="1" /></svg>
+      </div>
+      <div className="display">{T.contact.receivedTitle}</div>
+      <p className="muted">{T.contact.receivedText}</p>
+    </div>
+  );
+}
+
 function Contact(){
   const [budget, setBudget] = useState2(null);
-  const [status, setStatus] = useState2('idle'); // idle | sending | sent | error
+  const [status, setStatus] = useState2('idle'); // idle | sending | leaving | sent | error
   const [check, setCheck] = useState2('idle'); // verificação humana: idle | missing | failed
   const token = useRef2(null);
   const resetCheck = useRef2(null);
+  const card = useRef2(null);
+  const cardHeight = useRef2(320); // o cartão mantém a altura do formulário, para a página não pular
   const sent = status === 'sent';
+  const busy = status === 'sending' || status === 'leaving';
   // Fixo por idioma (e não window.location) para o HTML pré-renderizado e o React
   // gerarem o mesmo valor. Só é usado no envio sem JavaScript.
   const redirectUrl = 'https://agenciabyte.com' + ROUTES.home[LANG] + '#contato';
@@ -272,7 +299,10 @@ function Contact(){
         body: JSON.stringify(Object.fromEntries(new FormData(e.currentTarget))),
       });
       if (!res.ok) throw new Error('HTTP ' + res.status);
-      setStatus('sent');
+      // O formulário some aos poucos (.is-leaving, 350ms) antes de a confirmação entrar.
+      cardHeight.current = card.current.offsetHeight;
+      setStatus('leaving');
+      setTimeout(() => setStatus('sent'), 350);
       if (window.byteTrack) window.byteTrack('contact_form_submitted', { budget: budget || 'não informado', language: LANG });
     } catch (err) {
       setStatus('error');
@@ -298,15 +328,11 @@ function Contact(){
             </div>
           </div>
 
-          <div className="card contact-card" style={{minHeight:320, borderColor:'#5DD3A8'}}>
+          <div ref={card} className={'card contact-card' + (sent ? ' is-sent' : '')} style={{minHeight: sent ? cardHeight.current : 320, borderColor:'#5DD3A8'}}>
             {sent ? (
-              <div role="status" style={{display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', height:'100%', padding:'40px 8px', textAlign:'center', animation:'fadeInUp .5s ease'}}>
-                <div style={{width:64, height:64, borderRadius:'50%', background:'color-mix(in oklab, var(--accent) 15%, transparent)', border:'1px solid var(--accent)', display:'grid', placeItems:'center', fontSize:28, color:'var(--accent)', marginBottom:20}}>✓</div>
-                <div className="display" style={{fontSize:28}}>{T.contact.receivedTitle}</div>
-                <p className="muted" style={{marginTop:10, fontSize:15}}>{T.contact.receivedText}</p>
-              </div>
+              <Received />
             ) : (
-              <form action="https://submit-form.com/YVwqwQ14y" method="POST" onSubmit={onSubmit}>
+              <form action="https://submit-form.com/YVwqwQ14y" method="POST" onSubmit={onSubmit} className={status === 'leaving' ? 'is-leaving' : undefined}>
                 <input type="hidden" name="_redirect" value={redirectUrl} />
                 <input type="hidden" name="language" value={LANG} />
                 <div className="mono" style={{fontSize:11, letterSpacing:'.08em', color:'var(--accent)'}}>{T.contact.brief}</div>
@@ -335,9 +361,9 @@ function Contact(){
                     )}
                   </div>
                 </div>
-                <div style={{display:'flex', justifyContent:'space-between', alignItems:'center', marginTop:20, gap:16, flexWrap:'wrap'}}>
+                <div style={{display:'flex', justifyContent:'space-between', alignItems:'center', marginTop:20, gap:16}}>
                   <span className="muted mono" style={{fontSize:12}}>{T.contact.hint}</span>
-                  <button type="submit" className="btn btn-accent" disabled={status === 'sending'}>{status === 'sending' ? T.contact.sending : T.contact.send}</button>
+                  <button type="submit" className="btn btn-accent" style={{flexShrink:0}} disabled={busy}>{busy ? T.contact.sending : T.contact.send}</button>
                 </div>
                 {status === 'error' && (
                   <p role="alert" style={{marginTop:14, fontSize:14, color:'#F87171'}}>
@@ -350,7 +376,6 @@ function Contact(){
         </div>
       </div>
       <style dangerouslySetInnerHTML={{ __html: `
-        @keyframes fadeInUp { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
         @media (max-width: 880px){ .contact-grid{ grid-template-columns: 1fr !important; } }
       ` }} />
     </section>
