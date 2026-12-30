@@ -34,9 +34,13 @@ const SITE = "https://agenciabyte.com";
 // CSS e JS saem com ?v=<hash do conteúdo>. O _headers deixa o navegador guardar
 // esses arquivos por 1 ano; quando o arquivo muda, o hash muda e a URL também.
 // Por isso: rode `npm run build` ANTES de `npm run pages`.
+// ASSET_REV entra no hash: mude o número para trocar as URLs sem mudar os arquivos.
+// Serve para quando alguém abre o site no meio de um deploy e guarda, por 1 ano, o
+// arquivo antigo na URL nova (aconteceu em 30/12/2026 com o styles.css).
+const ASSET_REV = "2";
 const assetHashes = {};
 function asset(path) {
-  if (!assetHashes[path]) assetHashes[path] = createHash("sha256").update(readFileSync("." + path)).digest("hex").slice(0, 10);
+  if (!assetHashes[path]) assetHashes[path] = createHash("sha256").update(readFileSync("." + path)).update(ASSET_REV).digest("hex").slice(0, 10);
   return `${path}?v=${assetHashes[path]}`;
 }
 
