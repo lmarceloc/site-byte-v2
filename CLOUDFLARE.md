@@ -30,6 +30,12 @@ A Cloudflare hoje recomenda Workers Static Assets no lugar de Pages para projeto
   e IAs citando o site; e confirme que Bot Fight Mode não bloqueia Googlebot (verificados passam por padrão).
 - Pós-migração: Search Console → inspecionar URL e reenviar o sitemap.
 
+## Captcha do formulário (Turnstile)
+- Widget "Site Agência Byte - formulário de contato" (modo Managed, domínio `agenciabyte.com`): dashboard → Turnstile.
+- A chave do site é pública e está em `app-2.jsx` (`TURNSTILE_KEY`). Fora de `agenciabyte.com` o site usa a chave de teste da Cloudflare.
+- Quem valida é o Formspark: formulário → Settings → Spam protection → Challenge → Provider **Turnstile** → colar a *secret key* do widget.
+  Sem isso o captcha aparece, mas robôs que enviam direto para o Formspark continuam passando. A chave secreta nunca vai para o repositório.
+
 ## Local
 `npm run preview` (wrangler dev) · `npm run deploy` (precisa de `CLOUDFLARE_API_TOKEN`).
 

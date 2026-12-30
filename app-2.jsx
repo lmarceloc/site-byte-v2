@@ -1,7 +1,7 @@
 /* global React, AB */
 import { T, LANG } from "./i18n/home.jsx";
 import { ROUTES, svcRoute, caseRoute } from "./i18n/routes.mjs";
-const { useState: useState2, useRef: useRef2 } = React;
+const { useState: useState2, useRef: useRef2, useEffect: useEffect2 } = React;
 
 /* -------------------- Process -------------------- */
 
@@ -118,9 +118,141 @@ function Clients(){
 
 /* -------------------- Contact -------------------- */
 
+// Faixas do orçamento (R$ mil): o valor é o que chega no lead; o texto vem de T.contact.budgetStops.
+const BUDGETS = ['<1', '2-5', '6-10', '11-20', '20>'];
+
+// Régua de arrastar. Começa sem valor (value = null) para o lead não chegar com uma
+// faixa que a pessoa não escolheu. O <input type="range"> cuida de teclado e leitor
+// de tela; o arraste é feito no trilho, para o botão seguir o dedo e encaixar ao soltar.
+function BudgetSlider({ value, onChange }){
+  const track = useRef2(null);
+  const input = useRef2(null);
+  const gesture = useRef2(null); // { x, from, moved } enquanto o dedo/mouse está pressionado
+  const [drag, setDrag] = useState2(null); // posição livre (0 a 1) durante o arraste
+  const last = BUDGETS.length - 1;
+  const index = BUDGETS.indexOf(value);
+  const empty = index < 0;
+  const pos = drag !== null ? drag : Math.max(index, 0) / last;
+
+  function fraction(e){
+    const r = track.current.getBoundingClientRect();
+    const half = 24; // metade da largura do botão (.budget-knob)
+    return Math.min(1, Math.max(0, (e.clientX - r.left - half) / (r.width - half * 2)));
+  }
+  const pick = f => onChange(BUDGETS[Math.round(f * last)]);
+
+  function onPointerDown(e){
+    if (e.button) return;
+    gesture.current = { x: e.clientX, from: value, moved: false };
+    e.currentTarget.setPointerCapture(e.pointerId);
+  }
+  function onPointerMove(e){
+    const g = gesture.current;
+    if (!g || (!g.moved && Math.abs(e.clientX - g.x) < 4)) return;
+    g.moved = true;
+    const f = fraction(e);
+    setDrag(f);
+    pick(f);
+  }
+  function onPointerUp(e){
+    if (!gesture.current) return;
+    gesture.current = null;
+    setDrag(null);
+    pick(fraction(e));
+    input.current.focus({ preventScroll: true, focusVisible: false });
+  }
+  // O toque virou rolagem da página: desfaz, a pessoa não quis mexer aqui.
+  function onPointerCancel(){
+    if (!gesture.current) return;
+    onChange(gesture.current.from);
+    gesture.current = null;
+    setDrag(null);
+  }
+  // Sem valor, a primeira seta escolhe a primeira faixa (em vez de pular para a segunda).
+  function onKeyDown(e){
+    if (empty && /^(Arrow|Home)/.test(e.key)) { e.preventDefault(); onChange(BUDGETS[0]); }
+  }
+
+  const text = empty ? T.contact.budgetEmpty : T.contact.budgetStops[index];
+  return (
+    <div className={'budget' + (empty ? ' is-empty' : '') + (drag !== null ? ' is-dragging' : '')} style={{'--p': pos}}>
+      <div className="budget-head">
+        <span id="budget-label" className="mono muted" style={{fontSize:11, letterSpacing:'.06em', textTransform:'uppercase'}}>{T.contact.budget}</span>
+        <span key={index} className="budget-value" aria-hidden="true">{text}</span>
+      </div>
+      <input type="hidden" name="budget" value={empty ? 'não informado' : value} />
+      <div className="budget-track" ref={track} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerCancel}>
+        <input ref={input} type="range" min={0} max={last} step={1} value={Math.max(index, 0)} aria-labelledby="budget-label" aria-valuetext={empty ? T.contact.budgetNone : text}
+          onChange={e => onChange(BUDGETS[e.target.value])} onKeyDown={onKeyDown} />
+        <span className="budget-rail"><span className="budget-fill" /></span>
+        {BUDGETS.map((b, i) => <span key={b} className={'budget-dot' + (!empty && i / last <= pos ? ' is-on' : '')} style={{'--i': i / last}} />)}
+        <span className="budget-knob"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5" /></svg></span>
+      </div>
+      <div className="budget-scale mono" aria-hidden="true">
+        {T.contact.budgetTicks.map((t, i) => <span key={t} className={i === index ? 'is-on' : ''} style={{'--i': i / last}}>{t}</span>)}
+      </div>
+    </div>
+  );
+}
+
+// Cloudflare Turnstile. A chave do site é pública; a secreta fica no Formspark
+// (Spam protection > Challenge), que valida o token e recusa o envio sem ele (403).
+// Fora do domínio de produção usa a chave de teste da Cloudflare, que sempre aprova.
+const TURNSTILE_KEY = '0x4AAAAAAHJynMvR3ReUh1cA';
+const TURNSTILE_TEST_KEY = '1x00000000000000000000AA';
+const TURNSTILE_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+
+let turnstileLoading;
+function loadTurnstile(){
+  turnstileLoading = turnstileLoading || new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = TURNSTILE_SRC;
+    s.async = true;
+    s.onload = () => resolve(window.turnstile);
+    s.onerror = reject;
+    document.head.appendChild(s);
+  });
+  return turnstileLoading;
+}
+
+// O widget injeta no formulário o campo cf-turnstile-response. onToken recebe o token ou null.
+function HumanCheck({ onToken, onFail, resetRef }){
+  const box = useRef2(null);
+  useEffect2(() => {
+    let id, api, gone = false;
+    // Só baixa o script quando o formulário está chegando na tela.
+    const io = new IntersectionObserver(entries => {
+      if (!entries.some(e => e.isIntersecting)) return;
+      io.disconnect();
+      loadTurnstile().then(ts => {
+        if (gone) return;
+        api = ts;
+        const live = /(^|\.)agenciabyte\.com$/.test(window.location.hostname);
+        id = ts.render(box.current, {
+          sitekey: live ? TURNSTILE_KEY : TURNSTILE_TEST_KEY,
+          action: 'contact',
+          language: LANG === 'pt' ? 'pt-br' : LANG,
+          theme: 'light',
+          size: box.current.clientWidth < 300 ? 'compact' : 'flexible',
+          callback: onToken,
+          'expired-callback': () => onToken(null),
+          'error-callback': () => { onToken(null); onFail(); },
+        });
+        resetRef.current = () => { onToken(null); ts.reset(id); };
+      }).catch(onFail);
+    }, { rootMargin: '600px' });
+    io.observe(box.current);
+    return () => { gone = true; io.disconnect(); if (api && id) api.remove(id); };
+  }, []);
+  return <div ref={box} className="human-check" />;
+}
+
 function Contact(){
-  const [budget, setBudget] = useState2('2-5');
+  const [budget, setBudget] = useState2(null);
   const [status, setStatus] = useState2('idle'); // idle | sending | sent | error
+  const [check, setCheck] = useState2('idle'); // verificação humana: idle | missing | failed
+  const token = useRef2(null);
+  const resetCheck = useRef2(null);
   const sent = status === 'sent';
   // Fixo por idioma (e não window.location) para o HTML pré-renderizado e o React
   // gerarem o mesmo valor. Só é usado no envio sem JavaScript.
@@ -128,6 +260,10 @@ function Contact(){
 
   async function onSubmit(e){
     e.preventDefault();
+    if (!token.current) {
+      setCheck(c => c === 'failed' ? c : 'missing');
+      return;
+    }
     setStatus('sending');
     try {
       const res = await fetch(e.currentTarget.action, {
@@ -137,9 +273,11 @@ function Contact(){
       });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       setStatus('sent');
-      if (window.byteTrack) window.byteTrack('contact_form_submitted', { budget, language: LANG });
+      if (window.byteTrack) window.byteTrack('contact_form_submitted', { budget: budget || 'não informado', language: LANG });
     } catch (err) {
       setStatus('error');
+      // Cada token vale um envio só: pede outro para a nova tentativa.
+      if (resetCheck.current) resetCheck.current();
       if (window.byteTrack) window.byteTrack('contact_form_failed', { language: LANG });
     }
   }
@@ -160,7 +298,7 @@ function Contact(){
             </div>
           </div>
 
-          <div className="card" style={{padding:32, minHeight:320, borderColor:'#5DD3A8'}}>
+          <div className="card contact-card" style={{minHeight:320, borderColor:'#5DD3A8'}}>
             {sent ? (
               <div role="status" style={{display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', height:'100%', padding:'40px 8px', textAlign:'center', animation:'fadeInUp .5s ease'}}>
                 <div style={{width:64, height:64, borderRadius:'50%', background:'color-mix(in oklab, var(--accent) 15%, transparent)', border:'1px solid var(--accent)', display:'grid', placeItems:'center', fontSize:28, color:'var(--accent)', marginBottom:20}}>✓</div>
@@ -182,22 +320,20 @@ function Contact(){
                   <Field label={T.contact.whatsapp}>
                     <input name="whatsapp" placeholder={T.contact.whatsappPh} type="tel" />
                   </Field>
-                  <Field label={T.contact.budget}>
-                    <input type="hidden" name="budget" value={budget} />
-                    <div style={{display:'flex', gap:8, flexWrap:'wrap'}}>
-                      {['<1','2-5','6-10','20>'].map(b => (
-                        <button type="button" key={b} onClick={() => setBudget(b)} className="mono" style={{
-                          padding:'8px 14px', borderRadius:8, fontSize:13, cursor:'pointer',
-                          border: budget === b ? '1px solid var(--accent)' : '1px solid var(--line-strong)',
-                          background: budget === b ? 'color-mix(in oklab, var(--accent) 15%, transparent)' : 'transparent',
-                          color: 'inherit',
-                        }}>{b}</button>
-                      ))}
-                    </div>
-                  </Field>
+                  <BudgetSlider value={budget} onChange={setBudget} />
                   <Field label={T.contact.problem}>
                     <textarea name="message" placeholder={T.contact.problemPh} rows={4} required />
                   </Field>
+                  <div>
+                    <HumanCheck
+                      onToken={t => { token.current = t; if (t) setCheck('idle'); }}
+                      onFail={() => setCheck('failed')}
+                      resetRef={resetCheck}
+                    />
+                    {check !== 'idle' && (
+                      <p role="alert" className="human-check-msg">{check === 'failed' ? T.contact.checkFailed : T.contact.checkMissing}</p>
+                    )}
+                  </div>
                 </div>
                 <div style={{display:'flex', justifyContent:'space-between', alignItems:'center', marginTop:20, gap:16, flexWrap:'wrap'}}>
                   <span className="muted mono" style={{fontSize:12}}>{T.contact.hint}</span>
@@ -208,8 +344,6 @@ function Contact(){
                     {T.contact.error}
                   </p>
                 )}
-                <div>
-                </div>
               </form>
             )}
           </div>

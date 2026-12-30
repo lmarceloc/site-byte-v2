@@ -74,6 +74,12 @@ Cada página sai com `hreflang` apontando para as outras versões, e o
 Estilos específicos em `pages.css` (reaproveita os tokens de `styles.css`).
 Hospedagem e redirects: ver `CLOUDFLARE.md`.
 
+## Formulário de contato
+
+- Envia para o Formspark (`app-2.jsx`, `Contact`). O campo `budget` chega como `<1`, `2-5`, `6-10`, `11-20`, `20>` (R$ mil)
+  ou `não informado` quando a pessoa não mexe na régua.
+- Só envia depois do captcha (Turnstile); ver `CLOUDFLARE.md`.
+
 ## Analytics (PostHog)
 
 - Snippet no `<head>` de todas as páginas (`POSTHOG` em `build-pages.mjs`). Só carrega em `agenciabyte.com`; para testar em outro host, abra com `?ph=debug`.

@@ -675,3 +675,40 @@ body[data-theme="dark"] .nav-mobile-menu a{ border-bottom-color: var(--dark-line
   .flip-before .flip-ic, .flip-after .flip-row::after{ animation:none; }
   .flip-cmp.is-intro .flip-handle, .flip-cmp.is-intro .flip-after{ transition:none; }
 }
+
+/* ----- contato: régua de orçamento e verificação humana ----- */
+.contact-card{ padding:32px; }
+.budget{ --knob:48px; --ease:cubic-bezier(.2,.9,.25,1); }
+.budget-head{ height:24px; display:flex; justify-content:space-between; align-items:baseline; gap:12px; }
+.budget-value{ font-size:19px; font-weight:700; letter-spacing:-.01em; white-space:nowrap; animation:budget-in .28s var(--ease); }
+.budget.is-empty .budget-value{ font-size:14px; font-weight:400; letter-spacing:0; color:var(--ink-3); }
+@keyframes budget-in{ from{ opacity:0; transform:translateY(8px) } to{ opacity:1; transform:none } }
+.budget-track{ position:relative; height:44px; margin-top:6px; cursor:grab; touch-action:pan-y; user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent; }
+.budget.is-dragging .budget-track{ cursor:grabbing; }
+.budget-track input{ position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; pointer-events:none; }
+.budget-rail{ position:absolute; left:0; right:0; top:50%; height:8px; margin-top:-4px; border-radius:4px; background:rgba(11,16,32,.1); overflow:hidden; }
+.budget-fill{ position:absolute; left:0; top:0; bottom:0; width:calc(var(--knob) / 2 + (100% - var(--knob)) * var(--p)); background:var(--accent); transition:width .32s var(--ease); }
+.budget-dot, .budget-knob, .budget-scale span{ position:absolute; left:calc(var(--knob) / 2 + (100% - var(--knob)) * var(--i)); }
+.budget-dot{ top:50%; width:4px; height:4px; margin:-2px 0 0 -2px; border-radius:50%; background:var(--ink-3); transition:background .2s; }
+.budget-dot.is-on{ background:var(--accent-ink); }
+.budget-knob{ --i:var(--p); top:50%; width:var(--knob); height:34px; margin:-17px 0 0 calc(var(--knob) / -2); display:grid; place-items:center; border-radius:10px; border:1px solid var(--accent); background:var(--accent); color:var(--accent-ink); transition:left .32s var(--ease), transform .2s var(--ease), box-shadow .2s, background .2s; }
+.budget-knob svg{ width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.budget-track:hover .budget-knob{ box-shadow:0 0 0 5px color-mix(in oklab, var(--accent) 16%, transparent); }
+.budget.is-dragging .budget-knob{ transform:scale(1.1); box-shadow:0 0 0 7px color-mix(in oklab, var(--accent) 20%, transparent); transition:transform .2s var(--ease), box-shadow .2s; }
+.budget.is-dragging .budget-fill{ transition:none; }
+.budget-track input:focus-visible ~ .budget-knob{ outline:2px solid var(--ink); outline-offset:3px; }
+.budget.is-empty .budget-fill{ width:0; }
+.budget.is-empty .budget-knob{ background:var(--bg-elev); color:var(--accent-text); animation:budget-nudge 3.2s ease-in-out infinite; }
+@keyframes budget-nudge{ 0%,62%,100%{ transform:none } 74%{ transform:translateX(12px) } 86%{ transform:translateX(0) } 93%{ transform:translateX(5px) } }
+.budget-scale{ position:relative; height:16px; margin-top:4px; font-size:11px; color:var(--ink-3); }
+.budget-scale span{ transform:translateX(-50%); white-space:nowrap; transition:color .2s; }
+.budget-scale .is-on{ color:var(--ink); font-weight:600; }
+.human-check{ min-height:72px; }
+.human-check-msg{ margin:8px 0 0; font-size:14px; color:var(--accent-text); }
+@media (max-width:540px){ .contact-card{ padding:24px 16px; } }
+/* o widget "flexible" precisa de 300px: em celular de 360px ele avança 8px sobre a margem do cartão */
+@media (max-width:380px){ .human-check{ margin:0 -8px; } .budget-value{ font-size:15px; } }
+@media (prefers-reduced-motion: reduce){
+  .budget-value, .budget.is-empty .budget-knob{ animation:none; }
+  .budget-knob, .budget-fill{ transition:none; }
+}
